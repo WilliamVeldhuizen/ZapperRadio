@@ -143,6 +143,60 @@ public class CatalogTests
         string tags = "", int clicks = 0) =>
         new(name, url, tags, "Netherlands", "dutch", lastCheckOk, lastWorked, clicks, 0);
 
+    private static RadioBrowserStation Popular(string id, string name, string url, string country, int clicks,
+        int lastCheckOk = 1, string? resolved = null, string? favicon = null) =>
+        new(name, url, "pop,hits, pop", "Netherlands", "dutch", lastCheckOk, null, clicks, 0, id, resolved, favicon, country);
+
+    [Fact]
+    public void PopularStations_ListsEachCountrysWorkingStationsMostListenedFirst()
+    {
+        var popular = PopularStations.Build(
+        [
+            Popular("a", "Radio Two", "http://two.example/", "nl", 50),
+            Popular("b", "Radio One", "http://one.example/list.pls", "NL", 90, resolved: "https://one.example/stream", favicon: "https://one.example/logo.png"),
+            Popular("c", "Radio Down", "http://down.example/", "NL", 500, lastCheckOk: 0),
+            Popular("d", "Radio One", "http://other.example/", "NL", 10),
+            Popular("e", "Copy of Two", "http://two.example/", "NL", 5),
+            Popular("f", "Radio Bleu", "http://bleu.example/", "FR", 1, favicon: "data:image/png"),
+            Popular("g", "Nowhere", "http://nowhere.example/", "", 1000),
+        ]);
+
+        Assert.Equal(["FR", "NL"], popular.Keys.Order());
+        Assert.Equal(["b", "a"], popular["NL"].Select(s => s.Id));
+        Assert.Equal(new PopularStation("b", "Radio One", "https://one.example/stream", "https://one.example/logo.png", "pop,hits"), popular["NL"][0]);
+        Assert.Null(popular["FR"][0].Logo);
+    }
+
+    [Fact]
+    public void PopularStations_KeepsAtMostSoManyStationsPerCountry()
+    {
+        var entries = Enumerable.Range(0, PopularStations.PerCountry + 20)
+            .Select(i => Popular($"id{i}", $"Station {i}", $"http://s{i}.example/", "DE", i));
+
+        var stations = PopularStations.Build(entries)["DE"];
+
+        Assert.Equal(PopularStations.PerCountry, stations.Count);
+        Assert.Equal($"id{PopularStations.PerCountry + 19}", stations[0].Id);
+    }
+
+    [Fact]
+    public void PopularStations_WritesAFilePerCountryAndTheCountries()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "zr-popular-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var entries = new[] { Popular("a", "Radio Één", "http://a.example/", "NL", 3), Popular("b", "B", "http://b.example/", "NL", 1, lastCheckOk: 0) };
+            PopularStations.Write(root, PopularStations.Build(entries), PopularStations.CountStations(entries));
+
+            Assert.Equal("""[{"id":"a","name":"Radio Één","url":"http://a.example/","tags":"pop,hits"}]""", File.ReadAllText(Path.Combine(root, "NL.json")));
+            Assert.Equal("""[{"code":"NL","stations":1}]""", File.ReadAllText(Path.Combine(root, "countries.json")));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Fact]
     public void StationListBuilder_LeavesOutStationsDownForMoreThanAMonth()
     {
@@ -204,12 +258,15 @@ public class CatalogTests
         const string json = """
             [{"changeuuid":"x","name":"Alpha","url":"http://a.example/","tags":"pop","country":"Netherlands",
               "language":"dutch","lastcheckok":1,"lastcheckoktime_iso8601":"2026-09-27T10:00:00Z","clickcount":5,"votes":2,
-              "favicon":"http://a.example/logo.png"}]
+              "favicon":"http://a.example/logo.png","stationuuid":"u1","url_resolved":"https://a.example/live","countrycode":"NL"}]
             """;
 
         var entries = await StationListBuilder.ReadAsync(new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json)));
 
-        Assert.Equal(Entry("Alpha", "http://a.example/", 1, "2026-09-27T10:00:00Z", "pop", 5) with { Votes = 2 }, Assert.Single(entries));
+        Assert.Equal(Entry("Alpha", "http://a.example/", 1, "2026-09-27T10:00:00Z", "pop", 5) with
+        {
+            Votes = 2, StationUuid = "u1", UrlResolved = "https://a.example/live", Favicon = "http://a.example/logo.png", CountryCode = "NL",
+        }, Assert.Single(entries));
     }
 
     [Theory]

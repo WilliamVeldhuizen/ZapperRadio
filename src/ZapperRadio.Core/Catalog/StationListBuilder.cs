@@ -144,7 +144,11 @@ public sealed record RadioBrowserStation(
     [property: JsonPropertyName("lastcheckok")] int LastCheckOk,
     [property: JsonPropertyName("lastcheckoktime_iso8601")] string? LastCheckOkTime,
     [property: JsonPropertyName("clickcount")] int ClickCount,
-    [property: JsonPropertyName("votes")] int Votes);
+    [property: JsonPropertyName("votes")] int Votes,
+    [property: JsonPropertyName("stationuuid")] string? StationUuid = null,
+    [property: JsonPropertyName("url_resolved")] string? UrlResolved = null,
+    [property: JsonPropertyName("favicon")] string? Favicon = null,
+    [property: JsonPropertyName("countrycode")] string? CountryCode = null);
 
 [JsonSerializable(typeof(RadioBrowserStation))]
 internal sealed partial class RadioBrowserJsonContext : JsonSerializerContext;

@@ -1,5 +1,6 @@
 # Publishes the website/ folder to GitHub Pages (https://zapperradio.com), together with the station list the app
-# downloads (https://zapperradio.com/stations/), which is built fresh from radio-browser.info on every run.
+# downloads (https://zapperradio.com/stations/) and the most listened stations per country that ZapperRadio TV
+# downloads (https://zapperradio.com/stations/popular/NL.json), both built fresh from radio-browser.info on every run.
 # Runs every day for the station list, when something in website/ or the list builder changes on main, and can be
 # started by hand.
 name: Website
@@ -11,6 +12,7 @@ on:
       - 'website/**'
       - 'tools/StationListBuilder/**'
       - 'src/ZapperRadio.Core/Catalog/StationListBuilder.cs'
+      - 'src/ZapperRadio.Core/Catalog/PopularStations.cs'
       - '.github/workflows/pages.yml'
   schedule:
     # Once a day, at a quiet hour for radio-browser.info and off the full hour most jobs start at.
@@ -49,6 +51,12 @@ jobs:
             curl -fsSL https://zapperradio.com/stations/ -o website/stations/index.html
             file=$(grep -oE 'stations-[0-9]{4}-[0-9]{2}-[0-9]{2}\.txt' website/stations/index.html | head -n 1)
             curl -fsSL "https://zapperradio.com/stations/$file" -o "website/stations/$file"
+            mkdir -p website/stations/popular
+            if curl -fsSL https://zapperradio.com/stations/popular/countries.json -o website/stations/popular/countries.json; then
+              for code in $(grep -oE '"code":"[A-Z]{2}"' website/stations/popular/countries.json | cut -d'"' -f4); do
+                curl -fsSL "https://zapperradio.com/stations/popular/$code.json" -o "website/stations/popular/$code.json" || true
+              done
+            fi
           fi
 
       - uses: actions/configure-pages@v6

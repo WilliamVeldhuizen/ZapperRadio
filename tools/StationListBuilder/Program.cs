@@ -26,6 +26,7 @@ http.DefaultRequestHeaders.UserAgent.ParseAdd("ZapperRadio-StationListBuilder/1.
 
 var now = DateTimeOffset.UtcNow;
 IReadOnlyList<ZapperRadio.Core.Models.Station>? stations = null;
+List<RadioBrowserStation> downloaded = [];
 foreach (var server in await FindServersAsync())
 {
     try
@@ -45,6 +46,7 @@ foreach (var server in await FindServersAsync())
         }
 
         stations = StationListBuilder.Build(entries, now);
+        downloaded = entries;
         break;
     }
     catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or IOException)
@@ -76,6 +78,11 @@ await using (var writer = new StreamWriter(Path.Combine(output, fileName), appen
 
 await File.WriteAllTextAsync(Path.Combine(output, "index.html"), StationListBuilder.IndexHtml(fileName, generatedAt, stations.Count), utf8);
 Console.WriteLine($"Wrote {stations.Count:N0} stations to {Path.Combine(output, fileName)}");
+
+// The most listened stations per country, for ZapperRadio TV.
+var popular = PopularStations.Build(downloaded);
+PopularStations.Write(Path.Combine(output, PopularStations.FolderName), popular, PopularStations.CountStations(downloaded));
+Console.WriteLine($"Wrote the popular stations of {popular.Count} countries to {Path.Combine(output, PopularStations.FolderName)}");
 return 0;
 
 // The servers as radio-browser.info asks clients to find them: the addresses behind all.api.radio-browser.info,
