@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Remove from favorite tracks</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Everything your favorites played over the last 12 hours, newest first, whether or not you were listening to them. Click a heart to keep a song.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Clear the track history</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Clear the track history</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Search by song, artist or station (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Search the track history</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Nothing played yet. As soon as your favorites are streaming, every song they play is listed here.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>No song in the history matches your search.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Your home station, at most one: a break elsewhere is zapped to it first, and once its own break is over it is zapped back to at once, even in the middle of a song. A station you pick yourself stays on until its break.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Heard</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Songs you listen to for at least 15 seconds show up here, and stay for a week.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Nothing from {0} in the last 12 hours.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Zapped to {0} · ad break on {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Zapped to {0} · talk on {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Back to {0} · break over</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Switched to {0}</value>
   </data>
 </root>

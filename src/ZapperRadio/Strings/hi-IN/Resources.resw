@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>पसंदीदा गानों से हटाएँ</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>पिछले 12 घंटों में आपके पसंदीदा स्टेशनों ने जो कुछ भी बजाया, सबसे नया पहले, चाहे आप उन्हें सुन रहे थे या नहीं। किसी गाने को रखने के लिए दिल पर क्लिक करें।</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>गानों का इतिहास साफ़ करें</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>गानों का इतिहास साफ़ करें</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>गाने, कलाकार या स्टेशन से खोजें (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>गानों के इतिहास में खोजें</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>अभी तक कुछ नहीं बजा। जैसे ही आपके पसंदीदा स्टेशन स्ट्रीम करने लगेंगे, उनका बजाया हर गाना यहाँ दिखेगा।</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>इतिहास में आपकी खोज से कोई गाना मेल नहीं खाता।</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>आपका होम स्टेशन, अधिकतम एक: कहीं और ब्रेक आने पर पहले उसी पर ज़ैप किया जाता है, और उसका अपना ब्रेक ख़त्म होते ही तुरंत उस पर लौटा जाता है, गाने के बीच में भी। जो स्टेशन आप ख़ुद चुनते हैं, वह उसके ब्रेक तक चलता रहता है।</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>सुने गए</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>अभी</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>कल</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>जिन गानों को आप कम से कम 15 सेकंड सुनते हैं, वे यहाँ दिखते हैं और एक हफ़्ते तक रहते हैं।</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>पिछले 12 घंटों में {0} से कुछ नहीं।</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>{0} पर ज़ैप किया · {1} पर विज्ञापन</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>{0} पर ज़ैप किया · {1} पर बातचीत</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>{0} पर वापस · ब्रेक खत्म</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>{0} पर बदला</value>
   </data>
 </root>

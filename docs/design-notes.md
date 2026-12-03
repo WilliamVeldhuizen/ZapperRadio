@@ -521,3 +521,33 @@ minutes in the caution color, with the slots spelled out under the station's nam
 how many of the 6 hours have been heard while it is still learning. It shares a table with the choice to zap to a
 favorite or not, one row per favorite, because both are about where a zap may land. The demo makes its clocks the same way
 (`DemoMode.BreakClocks`), from made-up hours of listening.
+
+## What you heard, in the track history (1.34.0)
+
+The track history listed every song of every favorite, which with ten favorites streaming is mostly songs nobody
+heard. It now opens on what came out of the speakers, and the list of everything is one button away (All), next
+to a button per favorite.
+
+`Core/Playback/ListeningLog` is told what is heard whenever the window updates the song playing
+(`MainViewModel.UpdateNowPlaying`, from `RadioEngine.HeardOf`), so a station played from the time-shift buffer
+counts the song it plays from the buffer, at the time you heard it, not when the station announced it. A song
+counts once it has been heard for 15 seconds (`ListeningLog.MinHeard`): a zap that passes through a song for a few
+seconds did not let you listen to it. Hearing the same song on the same station again within ten minutes, after a
+short zap away or a title that dropped for a moment, is the same playing of it and is not kept twice. Zaps are
+noted where they happen: the zapper's own in `ZapOnAdBreak`, with why (an ad break, talking, or back to the station
+it left or to the home station), and a station picked by hand in `Play`. A song heard is a few dozen a day, so the
+log keeps a week, in `listening-log.json` next to the play history.
+
+`Core/Playback/ListeningTimeline` lays it out. What was heard becomes days, each with stretches of listening to one
+station, which end at a zap, at a change of station, after 30 minutes without a song, and at midnight. Of several
+zaps with nothing heard between them only the last one is shown, the one that led to the station then listened to;
+the stretch before them ends at the first. Everything every station played is grouped by hour, and
+`ListeningLog.WasHeard` marks the songs in it that were heard: the same song on the same station, heard from two
+minutes before up to an hour after the station announced it, which covers the buffer.
+
+Each stretch is a panel with the station top right and one rail down the side, with the times hanging on the
+left, as in a timeline; the zap is a label on the rail between two panels. The list is an `ItemsRepeater` with a
+template per kind of line (`HistoryRowTemplateSelector`). It grows by a song every few seconds while All is shown,
+so it is brought up to date line by line (`Core/Playback/ListSync`) rather than replaced, which would scroll it
+back to the top each time. The tab opens on Heard every time. The button that emptied the history is gone: the
+history empties itself, and the lists are not worth a button that throws away a week by accident.

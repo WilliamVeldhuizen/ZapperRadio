@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Rimuovi dalle canzoni preferite</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Tutto ciò che i tuoi preferiti hanno suonato nelle ultime 12 ore, dal più recente, che tu li stessi ascoltando o no. Fai clic su un cuore per tenere una canzone.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Cancella la cronologia</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Cancella la cronologia</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Cerca per canzone, artista o stazione (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Cerca nella cronologia</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Ancora nulla in riproduzione. Appena i tuoi preferiti sono in streaming, ogni canzone che suonano compare qui.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Nessuna canzone della cronologia corrisponde alla ricerca.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>La tua stazione di casa, al massimo una: durante una pausa altrove si passa prima a lei, e appena finisce la sua pausa ci si torna subito, anche a metà di un brano. Una stazione che scegli tu resta fino alla sua pausa.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Ascoltati</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>ora</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Oggi</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Ieri</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>I brani che ascolti per almeno 15 secondi compaiono qui e restano per una settimana.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Niente da {0} nelle ultime 12 ore.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Passato a {0} · pubblicità su {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Passato a {0} · parlato su {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Tornato a {0} · pausa finita</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Cambiato in {0}</value>
   </data>
 </root>

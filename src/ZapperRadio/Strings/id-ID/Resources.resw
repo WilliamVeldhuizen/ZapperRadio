@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Hapus dari lagu favorit</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Semua yang diputar favorit Anda dalam 12 jam terakhir, terbaru di atas, baik Anda mendengarkannya atau tidak. Klik ikon hati untuk menyimpan lagu.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Hapus riwayat lagu</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Hapus riwayat lagu</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Cari berdasarkan lagu, artis, atau stasiun (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Cari riwayat lagu</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Belum ada yang diputar. Begitu favorit Anda mulai streaming, setiap lagu yang mereka putar akan tercantum di sini.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Tidak ada lagu di riwayat yang cocok dengan pencarian Anda.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Stasiun utama Anda, paling banyak satu: saat jeda di tempat lain, zap ke stasiun ini lebih dulu, dan begitu jedanya sendiri selesai, langsung kembali ke sini, bahkan di tengah lagu. Stasiun yang Anda pilih sendiri tetap diputar sampai jedanya.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Didengar</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>sekarang</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Kemarin</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Lagu yang kamu dengarkan setidaknya 15 detik muncul di sini dan disimpan selama seminggu.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Tidak ada dari {0} dalam 12 jam terakhir.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Pindah ke {0} · iklan di {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Pindah ke {0} · obrolan di {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Kembali ke {0} · jeda selesai</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Beralih ke {0}</value>
   </data>
 </root>

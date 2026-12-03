@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Удалить из избранных треков</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Всё, что играли ваши избранные станции за последние 12 часов, сначала новое, независимо от того, слушали вы их или нет. Нажмите сердечко, чтобы сохранить песню.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Очистить историю треков</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Очистить историю треков</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Поиск по песне, исполнителю или станции (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Поиск в истории треков</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Пока ничего не играло. Как только избранные станции начнут вещание, здесь появится каждая сыгранная песня.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>В истории нет песен, соответствующих запросу.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Ваша домашняя станция, не больше одной: при перерыве на другой станции сначала переключается на неё, а как только её собственный перерыв закончится, сразу возвращается к ней, даже посреди песни. Станция, выбранная вами, играет до своего перерыва.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Прослушано</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>сейчас</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Вчера</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Песни, которые вы слушаете не меньше 15 секунд, появляются здесь и хранятся неделю.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Ничего от {0} за последние 12 часов.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Переключено на {0} · реклама на {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Переключено на {0} · разговоры на {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Обратно на {0} · перерыв закончился</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Переключено на {0}</value>
   </data>
 </root>

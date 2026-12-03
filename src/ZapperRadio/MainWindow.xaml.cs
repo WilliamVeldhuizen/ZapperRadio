@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Windows.ApplicationModel.DataTransfer;
@@ -572,10 +573,36 @@ public sealed partial class MainWindow : Window
         ViewModel.RemoveFavoriteTrack((FavoriteTrack)((FrameworkElement)sender).DataContext);
 
     private void CopyHistoryTrack_Click(object sender, RoutedEventArgs e) =>
-        CopyToClipboard(((PlayedTrackViewModel)((FrameworkElement)sender).DataContext).Title);
+        CopyToClipboard(((PlayedTrackViewModel)((FrameworkElement)sender).Tag).Title);
 
     private void ToggleHistoryTrackSaved_Click(object sender, RoutedEventArgs e) =>
-        ViewModel.ToggleHistoryTrackSaved((PlayedTrackViewModel)((FrameworkElement)sender).DataContext);
+        ViewModel.ToggleHistoryTrackSaved((PlayedTrackViewModel)((FrameworkElement)sender).Tag);
+
+    /// <summary>
+    /// One of the buttons above the track history was switched on, by a click, the keyboard or a screen reader.
+    /// </summary>
+    private void HistoryView_Checked(object sender, RoutedEventArgs e)
+    {
+        if (((FrameworkElement)sender).Tag is HistoryViewOption option)
+        {
+            ViewModel.SelectHistoryView(option);
+        }
+    }
+
+    /// <summary>A toggle button turns itself off when clicked while on, but one of these is always on: the chosen one stays on.</summary>
+    private void HistoryView_Unchecked(object sender, RoutedEventArgs e)
+    {
+        if (sender is ToggleButton { Tag: HistoryViewOption { IsSelected: true } } button)
+        {
+            button.IsChecked = true;
+        }
+    }
+
+    private void HistoryLogo_ImageOpened(object sender, RoutedEventArgs e) => HistoryLogoOf(sender)?.OnImageOpened();
+
+    private void HistoryLogo_ImageFailed(object sender, ExceptionRoutedEventArgs e) => HistoryLogoOf(sender)?.OnImageFailed();
+
+    private static StationLogoViewModel? HistoryLogoOf(object sender) => ((FrameworkElement)sender).Tag as StationLogoViewModel;
 
     private async void OpenTrackInSpotify_Click(object sender, RoutedEventArgs e) =>
         await OpenTrackAsync(MusicService.Spotify, (FrameworkElement)sender);

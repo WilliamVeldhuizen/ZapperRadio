@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Fjern fra favoritsange</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Alt, hvad dine favoritter har spillet de sidste 12 timer, nyeste først, uanset om du lyttede til dem eller ej. Klik på et hjerte for at gemme en sang.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Ryd sanghistorikken</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Ryd sanghistorikken</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Søg efter sang, kunstner eller station (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Søg i sanghistorikken</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Intet spillet endnu. Så snart dine favoritter streamer, vises hver sang, de spiller, her.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Ingen sang i historikken matcher din søgning.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Din hjemmestation, højst én: ved en pause et andet sted zappes der først til den, og så snart dens egen pause er forbi, zappes der straks tilbage, også midt i en sang. En station, du selv vælger, bliver ved til dens pause.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Hørt</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>nu</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>I går</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Numre, du lytter til i mindst 15 sekunder, vises her og gemmes i en uge.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Intet fra {0} de seneste 12 timer.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Zappet til {0} · reklamer på {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Zappet til {0} · snak på {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Tilbage til {0} · pausen er slut</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Skiftet til {0}</value>
   </data>
 </root>

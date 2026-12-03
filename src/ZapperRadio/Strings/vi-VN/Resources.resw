@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Xóa khỏi bài hát yêu thích</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Mọi bài các đài yêu thích của bạn đã phát trong 12 giờ qua, mới nhất trước, dù bạn có nghe hay không. Nhấp vào trái tim để giữ lại bài hát.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Xóa lịch sử bài hát</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Xóa lịch sử bài hát</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Tìm theo bài hát, nghệ sĩ hoặc đài (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Tìm trong lịch sử bài hát</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Chưa phát gì. Ngay khi các đài yêu thích bắt đầu phát trực tuyến, mọi bài chúng phát sẽ được liệt kê ở đây.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Không có bài hát nào trong lịch sử khớp với tìm kiếm của bạn.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Đài chính của bạn, tối đa một đài: khi đài khác vào giờ nghỉ, sẽ chuyển sang đài này trước, và ngay khi giờ nghỉ của chính nó kết thúc, sẽ quay lại ngay, kể cả giữa bài hát. Đài bạn tự chọn sẽ phát đến giờ nghỉ của nó.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Đã nghe</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>bây giờ</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Hôm qua</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Các bài hát bạn nghe ít nhất 15 giây sẽ hiện ở đây và được giữ trong một tuần.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Không có gì từ {0} trong 12 giờ qua.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Đã chuyển sang {0} · quảng cáo trên {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Đã chuyển sang {0} · nói chuyện trên {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Quay lại {0} · hết giờ nghỉ</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Đã đổi sang {0}</value>
   </data>
 </root>

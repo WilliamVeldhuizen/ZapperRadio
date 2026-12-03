@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Eltávolítás a kedvenc dalok közül</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Minden, amit a kedvencei az elmúlt 12 órában játszottak, a legújabbal kezdve, akár hallgatta őket, akár nem. Egy dal megtartásához kattintson a szívre.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Dalelőzmények törlése</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Dalelőzmények törlése</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Keresés dal, előadó vagy állomás szerint (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Keresés a dalelőzményekben</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Még semmi nem szólt. Amint a kedvencei streamelnek, minden általuk játszott dal itt jelenik meg.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Az előzmények között egyetlen dal sem felel meg a keresésnek.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Az otthoni állomásod, legfeljebb egy: ha máshol szünet van, először erre vált, és amint a saját szünete véget ér, azonnal visszavált rá, akár egy dal közepén is. Az általad választott állomás a szünetéig szól.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Hallott</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Mind</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>most</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Tegnap</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Azok a dalok, amelyeket legalább 15 másodpercig hallgatsz, itt jelennek meg, és egy hétig megmaradnak.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Semmi a(z) {0} adótól az elmúlt 12 órában.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Átkapcsolva: {0} · reklám itt: {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Átkapcsolva: {0} · beszéd itt: {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Vissza ide: {0} · vége a szünetnek</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Váltás ide: {0}</value>
   </data>
 </root>

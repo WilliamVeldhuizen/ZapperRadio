@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Remover das músicas favoritas</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Tudo o que seus favoritos tocaram nas últimas 12 horas, das mais recentes para as mais antigas, quer você estivesse ouvindo ou não. Clique em um coração para guardar uma música.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Limpar o histórico</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Limpar o histórico</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Buscar por música, artista ou rádio (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Buscar no histórico</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Nada tocou ainda. Assim que seus favoritos estiverem transmitindo, cada música que tocarem aparece aqui.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Nenhuma música do histórico corresponde à sua busca.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Sua estação de casa, no máximo uma: num intervalo em outra estação, o zap vai primeiro para ela, e assim que o intervalo dela termina, volta para ela na hora, mesmo no meio de uma música. Uma estação que você escolhe fica até o intervalo dela.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Ouvidas</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>agora</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Ontem</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>As músicas que você ouve por pelo menos 15 segundos aparecem aqui e ficam por uma semana.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Nada de {0} nas últimas 12 horas.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Mudou para {0} · comerciais na {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Mudou para {0} · conversa na {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>De volta à {0} · intervalo acabou</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Trocou para {0}</value>
   </data>
 </root>

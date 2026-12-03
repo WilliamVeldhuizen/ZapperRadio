@@ -47,6 +47,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly DispatcherQueueTimer _historySaveTimer;
     private readonly DispatcherQueueTimer _historyPruneTimer;
     private readonly DispatcherQueueTimer _historySearchDebounce;
+    private readonly ListeningLog _listening = new();
+    private readonly ListeningLogStore _listeningStore;
+
+    /// <summary>Fires when the song being heard has been heard long enough to count as heard.</summary>
+    private readonly DispatcherQueueTimer _listeningTimer;
     private readonly DispatcherQueueTimer _heardTimer;
 
     /// <summary>When in the hour each favorite usually breaks, by stream URL, learned from what it plays.</summary>
@@ -79,7 +84,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string? _jumpListShown;
     private Task _jumpListUpdates = Task.CompletedTask;
     private bool _historyChanged;
-    private PlayedTrackFilter _historyFilter = new(null);
     private readonly string? _startedWithLanguage;
     private bool _showingAutoStart;
 
@@ -166,6 +170,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _jumpListTimer.Tick += (_, _) => UpdateJumpList(withSongs: true);
 
         _historyStore = new PlayHistoryStore(Path.Combine(dataFolder, "play-history.json"));
+        _listeningStore = new ListeningLogStore(Path.Combine(dataFolder, "listening-log.json"));
+        _listeningTimer = dispatcher.CreateTimer();
+        _listeningTimer.IsRepeating = false;
+        _listeningTimer.Tick += (_, _) => CommitListening();
 
         _breakClockStore = new BreakClockStore(Path.Combine(dataFolder, "break-clocks.json"));
         _breakClocks = DemoMode.IsOn ? DemoMode.BreakClocks() : _breakClockStore.Load();
@@ -193,7 +201,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _historySearchDebounce = dispatcher.CreateTimer();
         _historySearchDebounce.Interval = TimeSpan.FromMilliseconds(250);
         _historySearchDebounce.IsRepeating = false;
-        _historySearchDebounce.Tick += (_, _) => ApplyHistorySearch();
+        _historySearchDebounce.Tick += (_, _) => RefreshHistoryRows();
 
         Volume = _engine.Volume * 100;
         SelectedCountry = _settings.Country ?? AllCountries;
@@ -215,7 +223,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             PlayHistory.Add(new PlayedTrackViewModel(track) { IsSaved = FavoriteTracks.Any(t => t.IsSameSong(track.Title)) });
         }
 
-        ApplyHistorySearch();
+        LoadListeningLog();
 
         FavoriteTracks.CollectionChanged += OnFavoriteTracksChanged;
         Favorites.CollectionChanged += OnFavoritesChanged;
@@ -298,23 +306,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// <summary>Everything the favorites played over the last twelve hours, newest first.</summary>
     public ObservableCollection<PlayedTrackViewModel> PlayHistory { get; } = [];
 
-    /// <summary>
-    /// The part of <see cref="PlayHistory"/> the list shows: the songs matching <see cref="HistorySearchText"/>,
-    /// or all of them while the search box is empty.
-    /// </summary>
-    public ObservableCollection<PlayedTrackViewModel> PlayHistoryResults { get; } = [];
-
     /// <summary>What to search the history for: words of a song, of an artist or of a station name.</summary>
     [ObservableProperty]
     public partial string HistorySearchText { get; set; } = "";
-
-    public bool HasNoPlayHistory => PlayHistory.Count == 0;
-
-    /// <summary>Whether there is anything to search, which is what the search box waits for.</summary>
-    public bool HasPlayHistory => PlayHistory.Count > 0;
-
-    /// <summary>Whether songs were played but the search hides every one of them.</summary>
-    public bool HasNoHistoryMatches => PlayHistory.Count > 0 && PlayHistoryResults.Count == 0;
 
     /// <summary>Which of the tabs is shown.</summary>
     [ObservableProperty]
@@ -338,6 +332,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         else if (value == MainTab.Settings)
         {
             RefreshCacheSummary();
+        }
+        else if (value == MainTab.PlayHistory)
+        {
+            OnPlayHistoryShown();
         }
     }
 
@@ -710,6 +708,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             return;
         }
 
+        if (_engine.Active is { } previous)
+        {
+            RecordZap(ZapKind.Picked, previous.Station, station);
+        }
+
         _lastPlayed = station;
         // A station picked by hand, with a click, a shortcut, a media key or the jump list, plays live: you chose what
         // is on right now. Only the zapper starts a station at the beginning of its song.
@@ -871,20 +874,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    /// <summary>Empties the play history, for when you would rather not keep what was played.</summary>
-    [RelayCommand]
-    private void ClearPlayHistory()
-    {
-        _history.Clear();
-        PlayHistory.Clear();
-        // A search over an emptied history would only hide the line explaining that it is empty.
-        HistorySearchText = "";
-        ApplyHistorySearch();
-        // Throwing it away is deliberate, so it does not sit in the file until the next save.
-        _historyChanged = true;
-        SaveHistory();
-    }
-
     /// <summary>
     /// Notes the song a station just started. Every stream reports its titles, listened to or not, so the
     /// history covers all favorites. Ad markers and the repeated title after a reconnect are left out.
@@ -900,27 +889,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             var entry = new PlayedTrackViewModel(track) { IsSaved = FavoriteTracks.Any(t => t.IsSameSong(track.Title)) };
             PlayHistory.Insert(0, entry);
-            if (_historyFilter.Matches(track))
-            {
-                PlayHistoryResults.Insert(0, entry);
-            }
-
             TrimHistoryToModel();
             SaveHistoryLater();
-            OnPlayHistoryChanged();
+            // What was heard only changes once a song has been heard long enough, which the listening log reports.
+            if (_historyView == HistoryViewOption.AllKey || _historyView == track.StationUrl)
+            {
+                RefreshHistoryRows();
+            }
         }
     }
 
     private void PruneHistory()
     {
+        var now = DateTimeOffset.Now;
         var before = _history.Count;
-        _history.Prune(DateTimeOffset.Now);
-        if (_history.Count != before)
+        _history.Prune(now);
+        var heardBefore = _listening.Songs.Count + _listening.Zaps.Count;
+        _listening.Prune(now);
+        foreach (var song in _heardEntries.Keys.Where(s => !_listening.Songs.Contains(s)).ToList())
+        {
+            _heardEntries.Remove(song);
+        }
+
+        var listeningPruned = _listening.Songs.Count + _listening.Zaps.Count != heardBefore;
+        _listeningChanged |= listeningPruned;
+        if (_history.Count != before || listeningPruned)
         {
             TrimHistoryToModel();
             SaveHistoryLater();
-            OnPlayHistoryChanged();
         }
+
+        // Also when nothing was dropped: the day and hour headings move on with the clock.
+        RefreshHistoryRows();
     }
 
     private void SaveHistoryLater()
@@ -937,9 +937,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         while (PlayHistory.Count > _history.Count)
         {
-            var dropped = PlayHistory[^1];
             PlayHistory.RemoveAt(PlayHistory.Count - 1);
-            PlayHistoryResults.Remove(dropped);
         }
     }
 
@@ -949,43 +947,22 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _historySearchDebounce.Start();
     }
 
-    /// <summary>Puts the songs matching the search in the shown list, newest first like the history itself.</summary>
-    private void ApplyHistorySearch()
-    {
-        _historySearchDebounce.Stop();
-        _historyFilter = new PlayedTrackFilter(HistorySearchText);
-
-        PlayHistoryResults.Clear();
-        foreach (var entry in PlayHistory)
-        {
-            if (_historyFilter.Matches(entry.Track))
-            {
-                PlayHistoryResults.Add(entry);
-            }
-        }
-
-        OnPlayHistoryChanged();
-    }
-
-    private void OnPlayHistoryChanged()
-    {
-        OnPropertyChanged(nameof(HasNoPlayHistory));
-        OnPropertyChanged(nameof(HasPlayHistory));
-        OnPropertyChanged(nameof(HasNoHistoryMatches));
-    }
-
     private void SaveHistory()
     {
         _historySaveTimer.Stop();
-        if (!_historyChanged)
-        {
-            return;
-        }
-
-        _historyChanged = false;
         try
         {
-            _historyStore.Save(_history.Entries);
+            if (_historyChanged)
+            {
+                _historyChanged = false;
+                _historyStore.Save(_history.Entries);
+            }
+
+            if (_listeningChanged)
+            {
+                _listeningChanged = false;
+                _listeningStore.Save(_listening.Songs, _listening.Zaps);
+            }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -1253,9 +1230,17 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             .OfType<StationStream>()
             .Select(s => new Channel(s.Station.Url, LandingChannelOf(s), IsBreakDue(s.Station.Url, now)))
             .ToList();
-        if (_zapper.Next(new Channel(active.Station.Url, HeardChannelOf(active)), favorites, now) is { } url
+        var heard = HeardChannelOf(active);
+        // Read before the zapper decides, which forgets where it came from once it goes back there.
+        var zappedFrom = _zapper.ZappedFrom;
+        if (_zapper.Next(new Channel(active.Station.Url, heard), favorites, now) is { } url
             && _engine.Find(url) is { } next)
         {
+            var kind = url == zappedFrom || (url == _zapper.HomeStation && heard is not (ChannelState.Ad or ChannelState.Speech)) ? ZapKind.Back
+                : heard == ChannelState.Ad ? ZapKind.AdBreak
+                : heard == ChannelState.Speech ? ZapKind.Speech
+                : ZapKind.Back;
+            RecordZap(kind, active.Station, next.Station);
             _lastPlayed = next.Station;
             Switch(next.Station, SongStartOf(next), CrossfadeZaps);
         }
@@ -1555,7 +1540,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(FavoriteTracksHeader));
         OnPropertyChanged(nameof(HasNoFavoriteTracks));
-        foreach (var entry in PlayHistory)
+        foreach (var entry in PlayHistory.Concat(_heardEntries.Values))
         {
             entry.IsSaved = FavoriteTracks.Any(t => t.IsSameSong(entry.Title));
         }
@@ -1588,6 +1573,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
 
         RefreshFavoriteMarks();
+        RefreshHistoryViews();
         UpdateLoudnessTexts();
         ShowBreakClocks();
         RefreshTimeShiftMemory();
@@ -1759,6 +1745,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             NowPlayingTrack = null;
             IsNowPlayingTrackSaved = false;
             NowPlayingStatus = Localizer.Get(_lastPlayed is null ? "ClickFavoriteToListen" : "Stopped");
+            FollowListening(null, null);
             return;
         }
 
@@ -1769,6 +1756,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         NowPlayingSong = SongTexts.For(heard);
         NowPlayingTrack = heard is { IsInAdBreak: false, Metadata.Title: { } title } ? TrackTitle.Normalize(title) : null;
         IsNowPlayingTrackSaved = NowPlayingTrack is { } track && FavoriteTracks.Any(t => t.IsSameSong(track));
+        FollowListening(active, NowPlayingTrack);
         NowPlayingStatus = StatusTexts.For(active.Status, isActive: true, heard.Sound)
                            + (_engine.IsTimeShifted ? " · " + Localizer.Format("NowPlayingBehindLive", FormatDelay(_engine.Delay)) : "")
                            + (IsMuted ? " · " + Localizer.Get("NowPlayingMuted") : "")
@@ -1850,6 +1838,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         SaveSettings();
         _historyPruneTimer.Stop();
         _heardTimer.Stop();
+        _listeningTimer.Stop();
         _breakClockTimer.Stop();
         SaveBreakClocks();
         SaveHistory();

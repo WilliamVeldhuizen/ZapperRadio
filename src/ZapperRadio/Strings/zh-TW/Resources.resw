@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>從最愛歌曲中移除</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>您的最愛電台在過去 12 小時播放的所有歌曲，最新的在前，無論您是否在收聽。按一下愛心即可保留歌曲。</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>清除播放紀錄</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>清除播放紀錄</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>依歌曲、演出者或電台搜尋 (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>搜尋播放紀錄</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>尚未播放任何歌曲。一旦您的最愛電台開始串流，它們播放的每首歌都會列在這裡。</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>紀錄中沒有符合搜尋條件的歌曲。</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>你的主台，最多一個：其他電台進入插播時優先切到它，它自己的插播一結束就立即切回，即使正在播一首歌。你自己選的電台會一直播到它的插播。</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>聽過的</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>正在播放</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>你收聽至少 15 秒的歌曲會顯示在這裡，並保留一週。</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>過去 12 小時內 {0} 沒有播放任何歌曲。</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>已切換到 {0} · {1} 正在播廣告</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>已切換到 {0} · {1} 正在說話</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>已回到 {0} · 插播結束</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>已換到 {0}</value>
   </data>
 </root>

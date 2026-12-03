@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Favori şarkılardan kaldır</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Favorilerinizin son 12 saatte çaldığı her şey, en yenisi önce; onları dinleseniz de dinlemeseniz de. Bir şarkıyı saklamak için kalbe tıklayın.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Şarkı geçmişini temizle</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Şarkı geçmişini temizle</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Şarkıya, sanatçıya veya istasyona göre ara (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Şarkı geçmişinde ara</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Henüz bir şey çalmadı. Favorileriniz yayın yapmaya başlar başlamaz çaldıkları her şarkı burada listelenir.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Geçmişte aramanızla eşleşen şarkı yok.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Ev istasyonun, en fazla bir tane: başka yerde bir ara olduğunda önce ona geçilir ve kendi arası biter bitmez, bir şarkının ortasında bile hemen ona dönülür. Kendin seçtiğin bir istasyon kendi arasına kadar çalar.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Dinlenen</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>şimdi</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>En az 15 saniye dinlediğin şarkılar burada görünür ve bir hafta kalır.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Son 12 saatte {0} kanalından hiçbir şey yok.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>{0} kanalına geçildi · {1} kanalında reklam</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>{0} kanalına geçildi · {1} kanalında konuşma</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>{0} kanalına dönüldü · ara bitti</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>{0} kanalına geçildi</value>
   </data>
 </root>

@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Κατάργηση από τα αγαπημένα τραγούδια</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Ό,τι έπαιξαν τα αγαπημένα σας τις τελευταίες 12 ώρες, τα νεότερα πρώτα, είτε τα ακούγατε είτε όχι. Πατήστε μια καρδιά για να κρατήσετε ένα τραγούδι.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Διαγραφή ιστορικού τραγουδιών</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Διαγραφή ιστορικού τραγουδιών</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Αναζήτηση κατά τραγούδι, καλλιτέχνη ή σταθμό (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Αναζήτηση στο ιστορικό τραγουδιών</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Δεν έχει παίξει τίποτα ακόμη. Μόλις τα αγαπημένα σας αρχίσουν να μεταδίδουν, κάθε τραγούδι που παίζουν θα εμφανίζεται εδώ.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Κανένα τραγούδι στο ιστορικό δεν ταιριάζει με την αναζήτηση.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Ο σταθμός σπιτιού σου, το πολύ ένας: σε διάλειμμα αλλού γίνεται ζάπινγκ πρώτα σε αυτόν, και μόλις τελειώσει το δικό του διάλειμμα επιστρέφει αμέσως σε αυτόν, ακόμη και στη μέση ενός τραγουδιού. Ένας σταθμός που διαλέγεις εσύ μένει μέχρι το διάλειμμά του.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Ακούστηκαν</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>τώρα</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Χθες</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Τα τραγούδια που ακούς για τουλάχιστον 15 δευτερόλεπτα εμφανίζονται εδώ και μένουν για μια εβδομάδα.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Τίποτα από {0} τις τελευταίες 12 ώρες.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Αλλαγή σε {0} · διαφημίσεις στο {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Αλλαγή σε {0} · ομιλία στο {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Πίσω στο {0} · το διάλειμμα τελείωσε</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Αλλαγή σε {0}</value>
   </data>
 </root>

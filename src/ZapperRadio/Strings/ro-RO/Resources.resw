@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Elimină din melodiile favorite</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Tot ce au difuzat favoritele în ultimele 12 ore, cele mai noi primele, fie că le-ați ascultat sau nu. Faceți clic pe o inimă pentru a păstra o melodie.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Șterge istoricul melodiilor</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Șterge istoricul melodiilor</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Căutați după melodie, artist sau post (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Caută în istoricul melodiilor</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Nu s-a difuzat nimic încă. De îndată ce favoritele emit, fiecare melodie difuzată apare aici.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Nicio melodie din istoric nu corespunde căutării.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Postul tău de acasă, cel mult unul: la o pauză în altă parte se trece mai întâi pe el, iar imediat ce i se termină propria pauză se revine la el, chiar și în mijlocul unei piese. Un post ales de tine rămâne până la pauza lui.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Ascultate</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>acum</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Azi</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Ieri</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Melodiile pe care le asculți cel puțin 15 secunde apar aici și rămân o săptămână.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Nimic de la {0} în ultimele 12 ore.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Comutat la {0} · reclame pe {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Comutat la {0} · vorbă pe {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Înapoi la {0} · pauza s-a terminat</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Schimbat la {0}</value>
   </data>
 </root>

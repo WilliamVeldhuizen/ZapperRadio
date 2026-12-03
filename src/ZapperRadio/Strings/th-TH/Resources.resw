@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>ลบออกจากเพลงโปรด</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>ทุกเพลงที่สถานีโปรดของคุณเล่นในช่วง 12 ชั่วโมงที่ผ่านมา เรียงจากใหม่สุด ไม่ว่าคุณจะฟังอยู่หรือไม่ คลิกรูปหัวใจเพื่อเก็บเพลงไว้</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>ล้างประวัติเพลง</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>ล้างประวัติเพลง</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>ค้นหาตามเพลง ศิลปิน หรือสถานี (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>ค้นหาในประวัติเพลง</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>ยังไม่มีเพลงที่เล่น ทันทีที่สถานีโปรดของคุณเริ่มสตรีม ทุกเพลงที่เล่นจะแสดงที่นี่</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>ไม่มีเพลงในประวัติที่ตรงกับการค้นหาของคุณ</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>สถานีหลักของคุณ ได้ไม่เกินหนึ่งสถานี: เมื่อที่อื่นเข้าช่วงพัก จะสลับมาที่สถานีนี้ก่อน และทันทีที่ช่วงพักของสถานีนี้จบ จะสลับกลับมาทันที แม้อยู่กลางเพลง สถานีที่คุณเลือกเองจะเล่นต่อจนถึงช่วงพักของมัน</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>ที่ฟังแล้ว</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>ตอนนี้</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>เมื่อวาน</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>เพลงที่คุณฟังอย่างน้อย 15 วินาทีจะแสดงที่นี่และเก็บไว้หนึ่งสัปดาห์</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>ไม่มีอะไรจาก {0} ใน 12 ชั่วโมงที่ผ่านมา</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>สลับไป {0} · โฆษณาบน {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>สลับไป {0} · พูดคุยบน {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>กลับไป {0} · หมดช่วงพัก</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>เปลี่ยนไป {0}</value>
   </data>
 </root>

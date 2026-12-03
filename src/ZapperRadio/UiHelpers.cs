@@ -64,6 +64,23 @@ public static class UiHelpers
 
     public static string MuteToolTip(bool isMuted) => Localizer.Get(isMuted ? "MuteToolTipUnmute" : "MuteToolTipMute");
 
+    /// <summary>The word for "right now" in the track history, in place of the time of the song being heard.</summary>
+    public static string HistoryNow() => Localizer.Get("HistoryNow");
+
+    /// <summary>The dot of a song on the rail of the track history: filled with the accent color when it is heard now, or heard at all in the list of every station.</summary>
+    public static Brush RailDotFill(bool isMarked) =>
+        (Brush)Application.Current.Resources[isMarked ? "AccentFillColorDefaultBrush" : "SolidBackgroundFillColorBaseBrush"];
+
+    public static Brush RailDotStroke(bool isMarked) =>
+        (Brush)Application.Current.Resources[isMarked ? "AccentFillColorDefaultBrush" : "ControlStrongStrokeColorDefaultBrush"];
+
+    /// <summary>The songs nobody heard, in the list of every station, stand back behind the ones you did.</summary>
+    public static double DimmedOpacity(bool isDimmed) => isDimmed ? 0.55 : 1;
+
+    /// <summary>The border of a panel in the track history: the accent color for the station being listened to.</summary>
+    public static Brush StretchBorder(bool isNow) =>
+        (Brush)Application.Current.Resources[isNow ? "AccentFillColorDefaultBrush" : "CardStrokeColorDefaultBrush"];
+
     /// <summary>The name and version on the about section of the settings, e.g. "ZapperRadio 1.10.0".</summary>
     public static string AboutVersion(string version) => $"ZapperRadio {version}";
 

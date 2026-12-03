@@ -189,8 +189,49 @@ public static class DemoMode
             GlobalHotkeys = false,
         });
 
-        new PlayHistoryStore(Path.Combine(folder, "play-history.json")).Save(History(now));
+        var (heard, zaps) = Heard(now);
+        new PlayHistoryStore(Path.Combine(folder, "play-history.json")).Save([.. History(now), .. heard.Skip(1)]);
+        new ListeningLogStore(Path.Combine(folder, "listening-log.json")).Save(heard, zaps);
         return folder;
+    }
+
+    /// <summary>
+    /// What was heard this evening and yesterday, newest first: an evening on Nightwave Radio with two zaps away from
+    /// its breaks, ending on Sunrise FM, where the zapper just left the ad break of Nightwave Radio.
+    /// </summary>
+    private static (List<PlayedTrack> Songs, List<Zap> Zaps) Heard(DateTimeOffset now)
+    {
+        var nightwave = Favorites[0].Station;
+        var sunrise = Favorites[1].Station;
+        var meridian = Favorites[2].Station;
+        var velvet = Favorites[3].Station;
+        var kestrel = Favorites[4].Station;
+        PlayedTrack Song(Station station, string title, double minutesAgo) => new(title, station.Name, station.Url, now.AddMinutes(-minutesAgo));
+        Zap ZapOf(ZapKind kind, Station from, Station to, double minutesAgo) => new(kind, from.Name, from.Url, to.Name, to.Url, now.AddMinutes(-minutesAgo));
+
+        var yesterday = now.AddDays(-1);
+        List<PlayedTrack> songs =
+        [
+            Song(sunrise, Favorites[1].Song, 2),
+            Song(nightwave, "Kite Theory - Open Water", 6),
+            Song(nightwave, "Rosa Lind - Velvet Rain", 10),
+            Song(nightwave, "Felix Crane - Satellites", 14),
+            Song(velvet, "Ada Moreau - Blue Hour Waltz", 19),
+            Song(nightwave, "Nova Reyes - Gold Rush Summer", 24),
+            Song(nightwave, "Eli Brandt - Slow Motion City", 28),
+            Song(nightwave, "Coral & Kite - Borrowed Sunlight", 33),
+            new("Night Market - Chrome Hearts", kestrel.Name, kestrel.Url, yesterday.AddMinutes(-180)),
+            new("Echo Park Kids - Summer Static", kestrel.Name, kestrel.Url, yesterday.AddMinutes(-184)),
+            new("Orbit Club - Disco Planet", kestrel.Name, kestrel.Url, yesterday.AddMinutes(-188)),
+        ];
+        List<Zap> zaps =
+        [
+            ZapOf(ZapKind.AdBreak, nightwave, sunrise, 3),
+            ZapOf(ZapKind.Back, velvet, nightwave, 15),
+            ZapOf(ZapKind.Speech, meridian, velvet, 20),
+            ZapOf(ZapKind.Picked, nightwave, meridian, 21),
+        ];
+        return (songs, zaps);
     }
 
     /// <summary>The songs the favorites played over the last hours, newest first, ending with what they play now.</summary>

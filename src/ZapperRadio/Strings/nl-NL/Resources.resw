@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Verwijderen uit favoriete nummers</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Alles wat je favorieten de afgelopen 12 uur hebben gedraaid, de nieuwste eerst, of je nu naar ze luisterde of niet. Klik op een hartje om een nummer te bewaren.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Gedraaide nummers wissen</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Gedraaide nummers wissen</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Zoek op nummer, artiest of zender (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Gedraaide nummers doorzoeken</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Nog niets afgespeeld. Zodra je favorieten streamen, staat hier elk nummer dat ze draaien.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Geen nummer in de geschiedenis komt overeen met je zoekopdracht.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Je thuiszender, hooguit één: bij een blok elders wordt daar eerst naartoe gezapt, en zodra zijn eigen blok voorbij is wordt er meteen naar teruggezapt, ook midden in een nummer. Een zender die je zelf kiest blijft aan tot zijn blok.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Gehoord</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>nu</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Gisteren</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Nummers waar je minstens 15 seconden naar luistert, komen hier te staan en blijven een week bewaard.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Niets van {0} in de afgelopen 12 uur.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Gezapt naar {0} · reclame op {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Gezapt naar {0} · gepraat op {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Terug naar {0} · break voorbij</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Overgestapt naar {0}</value>
   </data>
 </root>

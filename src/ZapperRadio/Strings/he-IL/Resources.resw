@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>הסרה מהשירים המועדפים</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>כל מה שהתחנות המועדפות שלכם השמיעו ב-12 השעות האחרונות, מהחדש לישן, בין אם האזנתם להן ובין אם לא. לחצו על לב כדי לשמור שיר.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>ניקוי היסטוריית השירים</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>ניקוי היסטוריית השירים</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>חיפוש לפי שיר, אמן או תחנה (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>חיפוש בהיסטוריית השירים</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>עדיין לא הושמע כלום. ברגע שהמועדפים שלכם ישדרו, כל שיר שהם משמיעים יופיע כאן.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>אין שיר בהיסטוריה שמתאים לחיפוש.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>תחנת הבית שלך, לכל היותר אחת: בהפסקה במקום אחר עוברים אליה קודם, וברגע שההפסקה שלה נגמרת חוזרים אליה מיד, גם באמצע שיר. תחנה שבחרת בעצמך נשארת עד ההפסקה שלה.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>הושמעו</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>הכול</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>עכשיו</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>היום</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>אתמול</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>שירים שהאזנת להם לפחות 15 שניות מופיעים כאן ונשמרים לשבוע.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>שום דבר מ-{0} ב-12 השעות האחרונות.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>עבר אל {0} · פרסומות ב-{1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>עבר אל {0} · דיבורים ב-{1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>חזרה אל {0} · ההפסקה נגמרה</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>הוחלף אל {0}</value>
   </data>
 </root>

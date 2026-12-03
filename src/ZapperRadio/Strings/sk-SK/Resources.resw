@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Odstrániť z obľúbených skladieb</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Všetko, čo vaše obľúbené stanice hrali za posledných 12 hodín, od najnovšieho, bez ohľadu na to, či ste ich počúvali. Kliknutím na srdiečko si pesničku ponecháte.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Vymazať históriu skladieb</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Vymazať históriu skladieb</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Hľadať podľa pesničky, interpreta alebo stanice (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Hľadať v histórii skladieb</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Zatiaľ nič nehralo. Hneď ako vaše obľúbené stanice začnú vysielať, každá pesnička, ktorú zahrajú, sa zobrazí tu.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Hľadaniu nezodpovedá žiadna pesnička v histórii.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Tvoja domovská stanica, najviac jedna: pri prestávke inde sa prepne najprv na ňu, a hneď ako skončí jej vlastná prestávka, okamžite sa na ňu vráti, aj uprostred skladby. Stanica, ktorú si vyberieš sám, hrá až do svojej prestávky.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Počuté</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Všetko</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>teraz</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Včera</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Skladby, ktoré počúvate aspoň 15 sekúnd, sa zobrazia tu a zostanú týždeň.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Nič zo stanice {0} za posledných 12 hodín.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Prepnuté na {0} · reklama na {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Prepnuté na {0} · hovorené slovo na {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Späť na {0} · prestávka skončila</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Prepnuté na {0}</value>
   </data>
 </root>

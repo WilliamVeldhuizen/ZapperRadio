@@ -158,25 +158,16 @@
   <data name="RemoveFavoriteTrackButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Poista suosikkikappaleista</value>
   </data>
-  <data name="HistoryHint.Text" xml:space="preserve">
-    <value>Kaikki, mitä suosikkisi ovat soittaneet viimeisen 12 tunnin aikana, uusin ensin, kuuntelitpa niitä tai et. Säilytä kappale napsauttamalla sydäntä.</value>
-  </data>
-  <data name="ClearHistoryButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Tyhjennä kappalehistoria</value>
-  </data>
-  <data name="ClearHistoryButton.AutomationProperties.Name" xml:space="preserve">
-    <value>Tyhjennä kappalehistoria</value>
-  </data>
   <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
     <value>Hae kappaleella, esittäjällä tai asemalla (Ctrl+F)</value>
   </data>
   <data name="HistorySearchBox.AutomationProperties.Name" xml:space="preserve">
     <value>Hae kappalehistoriasta</value>
   </data>
-  <data name="NoHistoryText.Text" xml:space="preserve">
+  <data name="HistoryEmptyAll" xml:space="preserve">
     <value>Mitään ei ole vielä soinut. Heti kun suosikkisi striimaavat, jokainen niiden soittama kappale näkyy tässä.</value>
   </data>
-  <data name="NoHistoryMatchesText.Text" xml:space="preserve">
+  <data name="HistoryEmptySearch" xml:space="preserve">
     <value>Mikään historian kappale ei vastaa hakua.</value>
   </data>
   <data name="CompactNoFavorites.Text" xml:space="preserve">
@@ -566,5 +557,38 @@
   </data>
   <data name="HomeStationText.Text" xml:space="preserve">
     <value>Kotiasemasi, enintään yksi: muualla tauon tullessa zapataan ensin siihen, ja heti kun sen oma tauko päättyy, palataan siihen saman tien, myös kesken kappaleen. Itse valitsemasi asema soi taukoonsa asti.</value>
+  </data>
+  <data name="HistoryHeard" xml:space="preserve">
+    <value>Kuunnellut</value>
+  </data>
+  <data name="HistoryAll" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="HistoryNow" xml:space="preserve">
+    <value>nyt</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>Eilen</value>
+  </data>
+  <data name="HistoryEmptyHeard" xml:space="preserve">
+    <value>Kappaleet, joita kuuntelet vähintään 15 sekuntia, näkyvät tässä ja säilyvät viikon.</value>
+  </data>
+  <data name="HistoryEmptyStation" xml:space="preserve">
+    <value>Ei mitään kanavalta {0} viimeisen 12 tunnin aikana.</value>
+  </data>
+  <data name="ZapAdBreak" xml:space="preserve">
+    <value>Vaihdettu: {0} · mainoksia: {1}</value>
+  </data>
+  <data name="ZapSpeech" xml:space="preserve">
+    <value>Vaihdettu: {0} · puhetta: {1}</value>
+  </data>
+  <data name="ZapBack" xml:space="preserve">
+    <value>Takaisin: {0} · tauko ohi</value>
+  </data>
+  <data name="ZapPicked" xml:space="preserve">
+    <value>Vaihdettu: {0}</value>
   </data>
 </root>
