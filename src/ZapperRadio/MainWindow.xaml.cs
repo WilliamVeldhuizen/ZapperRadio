@@ -46,8 +46,7 @@ public sealed partial class MainWindow : Window
             }
         };
 
-        // The track history moves next to the favorites once there is room for it, and back into a tab when there is not.
-        FullView.SizeChanged += (_, e) => DockHistory(e.NewSize.Width >= HistoryDockWidth);
+        PlaceHistory(ViewModel.IsCompact);
 
         // The compact window is fitted around its favorites, which are still being loaded when it opens.
         Root.Loaded += (_, _) => FitCompactWindow();
@@ -68,6 +67,7 @@ public sealed partial class MainWindow : Window
             if (e.PropertyName == nameof(MainViewModel.IsCompact))
             {
                 // IsCompact has already flipped, so the view being left is the other one.
+                PlaceHistory(ViewModel.IsCompact);
                 RememberWindow(!ViewModel.IsCompact);
                 PlaceWindow(ViewModel.IsCompact);
                 ViewModel.Save();
@@ -96,17 +96,8 @@ public sealed partial class MainWindow : Window
     /// <summary>The size each view gets the first time it is used; after that, the size it was left at.</summary>
     private const int FullWidth = 1440;
     private const int FullHeight = 720;
-    private const int CompactWidth = 340;
+    private const int CompactWidth = 730;
     private const int CompactHeight = 520;
-
-    /// <summary>How wide the track history panel next to the favorites is.</summary>
-    private const double HistoryPanelWidth = 380;
-
-    /// <summary>
-    /// How wide the full view has to be for the track history to sit next to the favorites: the favorites, the
-    /// panel, and room for the station search beside them. Below that it is a tab again.
-    /// </summary>
-    private const double HistoryDockWidth = 1240;
 
     /// <summary>The shortest the compact window is ever fitted to, so a fit that goes wrong cannot make it useless.</summary>
     private const int CompactMinHeight = 200;
@@ -222,9 +213,9 @@ public sealed partial class MainWindow : Window
             {
                 presenter?.Maximize();
             }
-            else if (!compact && ViewModel.TakeWidenForHistory())
+            else if (ViewModel.TakeWidenForHistory(compact))
             {
-                WidenForHistory();
+                WidenForHistory(compact);
             }
         }
         finally
@@ -330,12 +321,12 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Makes room once for the track history next to the favorites, in a full window left at the narrower size it
-    /// had before that panel, as far as the screen allows.
+    /// Makes room once for the track history next to the favorites, in a window left at the narrower size it had
+    /// before that panel, as far as the screen allows.
     /// </summary>
-    private void WidenForHistory()
+    private void WidenForHistory(bool compact)
     {
-        var wanted = (int)(FullWidth * Scale);
+        var wanted = (int)((compact ? CompactWidth : FullWidth) * Scale);
         if (AppWindow.Size.Width >= wanted)
         {
             return;
@@ -346,38 +337,19 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Puts the track history in its own panel next to the favorites, or back in its tab. It is one and the same
-    /// panel, moved between the two places, so its list, its search and its choice of Heard or All go along.
+    /// Puts the track history next to the favorites of the view being shown. It is one and the same panel, moved
+    /// between the two views, so its list, its search and its choice of Heard or All go along.
     /// </summary>
-    private void DockHistory(bool docked)
+    private void PlaceHistory(bool compact)
     {
-        if (docked == ViewModel.IsHistoryDocked)
+        var target = compact ? CompactHistoryDock : HistoryDock;
+        if (target.Child == HistoryPanel)
         {
             return;
         }
 
-        if (docked)
-        {
-            TabContent.Children.Remove(HistoryPanel);
-            Grid.SetRow(HistoryPanel, 0);
-            HistoryDock.Child = HistoryPanel;
-        }
-        else
-        {
-            HistoryDock.Child = null;
-            Grid.SetRow(HistoryPanel, 1);
-            TabContent.Children.Add(HistoryPanel);
-        }
-
-        HistoryColumn.Width = new GridLength(docked ? HistoryPanelWidth : 0);
-        HistoryDock.Visibility = docked ? Visibility.Visible : Visibility.Collapsed;
-        ViewModel.IsHistoryDocked = docked;
-
-        // Its tab is gone while it is a panel.
-        if (docked && PlayHistoryTab.IsSelected)
-        {
-            StationsTab.IsSelected = true;
-        }
+        (compact ? HistoryDock : CompactHistoryDock).Child = null;
+        target.Child = HistoryPanel;
     }
 
     /// <summary>Whether the keyboard focus is somewhere in the track history.</summary>
@@ -418,9 +390,10 @@ public sealed partial class MainWindow : Window
         AddShortcut(VirtualKey.M, () => ViewModel.ToggleMuteCommand.Execute(null));
         AddShortcut(VirtualKey.F, () =>
         {
-            // The track history searches itself, as a tab or as the panel the focus is in; everything else searches
-            // the stations. A box only accepts focus once its own tab is shown, so the switch is given a turn to happen first.
-            if (ViewModel.SelectedTab == MainTab.PlayHistory || (ViewModel.IsHistoryDocked && IsFocusInHistory()))
+            // The track history searches itself when the focus is in it, and in the compact window, which has no
+            // station search; everything else searches the stations. A box only accepts focus once its own tab is
+            // shown, so the switch is given a turn to happen first.
+            if (ViewModel.IsCompact || IsFocusInHistory())
             {
                 HistorySearchBox.Focus(FocusState.Keyboard);
                 return;
@@ -491,7 +464,6 @@ public sealed partial class MainWindow : Window
         ViewModel.SelectedTab =
             sender.SelectedItem == ZapperTab ? MainTab.Zapper
             : sender.SelectedItem == FavoriteTracksTab ? MainTab.FavoriteTracks
-            : sender.SelectedItem == PlayHistoryTab ? MainTab.PlayHistory
             : sender.SelectedItem == SettingsTab ? MainTab.Settings
             : MainTab.Stations;
     }

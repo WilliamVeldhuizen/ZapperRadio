@@ -560,3 +560,9 @@ the station search beside it, and it becomes a tab again, with its list, search 
 window opens 1440 wide for that, and a window left narrower by an earlier version is widened once
 (`AppSettings.WidenedForHistory`); after that its width is the user's. In the narrow panel only the heart stays on a
 song; finding and copying show while the line is hovered or has focus, like the remove button of a favorite.
+
+**Always in view (1.36.0).** Falling back to a tab below 1240 pixels hid the panel in any window that was not
+maximized, which defeated its purpose, so the tab is gone and the panel is always the second column; the tabs
+narrow instead. The compact window has it too, next to its favorites, which is what it is for: what is playing and
+what was heard, small. `MainWindow.PlaceHistory` moves the one panel between the two views. The compact window
+opens 730 wide for it, and one left at its old width is widened once (`AppSettings.WidenedCompactForHistory`).

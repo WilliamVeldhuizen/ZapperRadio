@@ -97,11 +97,11 @@
             </InfoBar>
         </StackPanel>
 
-        <!-- The track history only gets its column when the window is wide enough for it (MainWindow.DockHistory). -->
+        <!-- The favorites, the track history next to them, and the tabs. -->
         <Grid x:Name="FullView" Grid.Row="3" Padding="12" Visibility="{x:Bind ViewModel.IsFullView, Mode=OneWay}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="360" />
-                <ColumnDefinition x:Name="HistoryColumn" Width="0" />
+                <ColumnDefinition Width="380" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -233,7 +233,301 @@
                 </Grid>
             </Border>
 
-            <Border x:Name="HistoryDock" Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource CardStyle}" Visibility="Collapsed" />
+            <Border x:Name="HistoryDock" Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource CardStyle}">
+                <!-- Track history: one panel, moved between the full and the compact view (MainWindow.PlaceHistory). -->
+                <Grid x:Name="HistoryPanel">
+                    <Grid.Resources>
+                        <!-- A song on the rail: the time on the left, a dot on the rail, the song, and its buttons. -->
+                        <DataTemplate x:Key="HistorySongTemplate" x:DataType="vm:HistorySongRow">
+                            <!-- Only the heart stays; finding and copying show while the line is hovered or has focus, as the remove button of a favorite does. -->
+                            <Grid
+                                Padding="0,0,4,0" ColumnSpacing="6"
+                                Background="Transparent"
+                                Tag="{x:Bind}"
+                                PointerEntered="HistorySong_PointerEntered"
+                                PointerExited="HistorySong_PointerExited"
+                                PointerCanceled="HistorySong_PointerExited"
+                                PointerCaptureLost="HistorySong_PointerExited"
+                                GotFocus="HistorySong_GotFocus"
+                                LostFocus="HistorySong_LostFocus">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Margin="0,7,0,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind Time}"
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Visibility="{x:Bind IsNotNow, Mode=OneWay}" />
+                                <TextBlock
+                                    Margin="0,7,0,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind local:UiHelpers.HistoryNow()}"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Visibility="{x:Bind IsNow, Mode=OneWay}" />
+
+                                <Grid Grid.Column="1">
+                                    <Rectangle Width="2" HorizontalAlignment="Center" Fill="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
+                                    <Ellipse
+                                        Width="10" Height="10"
+                                        Margin="0,10,0,0"
+                                        VerticalAlignment="Top"
+                                        StrokeThickness="2"
+                                        Fill="{x:Bind local:UiHelpers.RailDotFill(IsMarked), Mode=OneWay}"
+                                        Stroke="{x:Bind local:UiHelpers.RailDotStroke(IsMarked), Mode=OneWay}" />
+                                </Grid>
+
+                                <StackPanel Grid.Column="2" Padding="0,5" Spacing="1" Opacity="{x:Bind local:UiHelpers.DimmedOpacity(IsDimmed), Mode=OneWay}">
+                                    <TextBlock
+                                        Text="{x:Bind Song}"
+                                        FontWeight="SemiBold"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTipService.ToolTip="{x:Bind Entry.Title}"
+                                        IsTextSelectionEnabled="True" />
+                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                        <Grid Width="14" Height="14" VerticalAlignment="Center" Visibility="{x:Bind ShowStation}">
+                                            <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
+                                            <Image
+                                                Source="{x:Bind Logo.Source, Mode=OneWay}"
+                                                Stretch="UniformToFill"
+                                                Visibility="{x:Bind Logo.HasLogo, Mode=OneWay}"
+                                                Tag="{x:Bind Logo}"
+                                                ImageOpened="HistoryLogo_ImageOpened"
+                                                ImageFailed="HistoryLogo_ImageFailed" />
+                                        </Grid>
+                                        <TextBlock
+                                            Text="{x:Bind Details}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Button
+                                    Grid.Column="3"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    VerticalAlignment="Center"
+                                    ToolTipService.ToolTip="{x:Bind local:UiHelpers.SaveTrackToolTip(Entry.IsSaved), Mode=OneWay}"
+                                    Tag="{x:Bind Entry}"
+                                    Click="ToggleHistoryTrackSaved_Click">
+                                    <FontIcon
+                                        FontSize="14"
+                                        Glyph="{x:Bind local:UiHelpers.HeartGlyph(Entry.IsSaved), Mode=OneWay}"
+                                        Foreground="{x:Bind local:UiHelpers.HeartBrush(Entry.IsSaved), Mode=OneWay}" />
+                                </Button>
+                                <Button
+                                    Grid.Column="4"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    VerticalAlignment="Center"
+                                    Visibility="{x:Bind ShowActions, Mode=OneWay}"
+                                    x:Uid="FindSongButton">
+                                    <FontIcon Glyph="&#xE8A7;" FontSize="14" />
+                                    <Button.Flyout>
+                                        <MenuFlyout>
+                                            <MenuFlyoutItem x:Uid="FindOnSpotifyItem" Tag="{x:Bind Entry.Title}" Click="OpenTrackInSpotify_Click" />
+                                            <MenuFlyoutItem x:Uid="FindOnYouTubeItem" Tag="{x:Bind Entry.Title}" Click="OpenTrackOnYouTube_Click" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                </Button>
+                                <Button
+                                    Grid.Column="5"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    VerticalAlignment="Center"
+                                    Visibility="{x:Bind ShowActions, Mode=OneWay}"
+                                    x:Uid="CopyTitleButton"
+                                    Tag="{x:Bind Entry}"
+                                    Click="CopyHistoryTrack_Click">
+                                    <FontIcon Glyph="&#xE8C8;" FontSize="14" />
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+
+                        <!-- The heading of a day, or of an hour. -->
+                        <DataTemplate x:Key="HistoryHeadingTemplate" x:DataType="vm:HistoryHeadingRow">
+                            <Grid Margin="4,12,4,6" ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Text="{x:Bind Text, Mode=OneWay}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Rectangle Grid.Column="1" Height="1" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                            </Grid>
+                        </DataTemplate>
+
+                        <!-- A zap, on the rail between two panels. -->
+                        <DataTemplate x:Key="HistoryZapTemplate" x:DataType="vm:HistoryZapRow">
+                            <Grid Margin="1,0" ColumnSpacing="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="1" Width="2" HorizontalAlignment="Center" Opacity="0.5" Fill="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
+                                <Border
+                                    Grid.Column="2"
+                                    Margin="0,4"
+                                    Padding="8,2"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="10"
+                                    Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                                    <!-- A grid rather than a horizontal stack, which would give the text all the width it wants and never trim it. -->
+                                    <Grid ColumnSpacing="6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE8AB;" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Text="{x:Bind Text}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                            TextWrapping="NoWrap"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTipService.ToolTip="{x:Bind Text}" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+
+                        <!-- A panel of songs heard on one station: the station and the time range top right, the songs on the rail. -->
+                        <DataTemplate x:Key="HistoryStretchTemplate" x:DataType="vm:HistoryStretchRow">
+                            <Grid
+                                Margin="0,2"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{x:Bind local:UiHelpers.StretchBorder(IsNow), Mode=OneWay}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel
+                                    Margin="0,8,12,0"
+                                    HorizontalAlignment="Right"
+                                    Orientation="Horizontal"
+                                    Spacing="7">
+                                    <Grid Width="20" Height="20" VerticalAlignment="Center">
+                                        <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
+                                        <TextBlock
+                                            Text="{x:Bind Logo.Initials, Mode=OneWay}"
+                                            FontSize="8" FontWeight="SemiBold"
+                                            Foreground="White"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
+                                        <Image
+                                            Source="{x:Bind Logo.Source, Mode=OneWay}"
+                                            Stretch="UniformToFill"
+                                            Visibility="{x:Bind Logo.HasLogo, Mode=OneWay}"
+                                            Tag="{x:Bind Logo}"
+                                            ImageOpened="HistoryLogo_ImageOpened"
+                                            ImageFailed="HistoryLogo_ImageFailed" />
+                                    </Grid>
+                                    <TextBlock Text="{x:Bind StationName}" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <TextBlock
+                                        Text="{x:Bind TimeRange, Mode=OneWay}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        VerticalAlignment="Center" />
+                                </StackPanel>
+                                <ItemsRepeater
+                                    Grid.Row="1"
+                                    Margin="0,2,0,6"
+                                    ItemsSource="{x:Bind Songs}"
+                                    ItemTemplate="{StaticResource HistorySongTemplate}" />
+                            </Grid>
+                        </DataTemplate>
+
+                        <local:HistoryRowTemplateSelector
+                            x:Key="HistoryRowTemplates"
+                            Heading="{StaticResource HistoryHeadingTemplate}"
+                            Zap="{StaticResource HistoryZapTemplate}"
+                            Stretch="{StaticResource HistoryStretchTemplate}"
+                            Song="{StaticResource HistorySongTemplate}" />
+                    </Grid.Resources>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- The heading of the panel, like that of the favorites. -->
+                    <TextBlock
+                        x:Uid="PlayHistoryTab"
+                        Padding="16,14,16,0"
+                        Style="{StaticResource SubtitleTextBlockStyle}" />
+
+                    <!-- Heard and All. -->
+                    <ScrollViewer
+                        Grid.Row="1"
+                        Padding="16,10,16,6"
+                        HorizontalScrollMode="Enabled"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled"
+                        VerticalScrollBarVisibility="Disabled">
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.HistoryViews}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="6" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="vm:HistoryViewOption">
+                                    <ToggleButton
+                                        MinHeight="30"
+                                        Padding="10,3"
+                                        CornerRadius="15"
+                                        IsChecked="{x:Bind IsSelected, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind Label}"
+                                        Tag="{x:Bind}"
+                                        Checked="HistoryView_Checked"
+                                        Unchecked="HistoryView_Unchecked">
+                                        <TextBlock Text="{x:Bind Label}" VerticalAlignment="Center" />
+                                    </ToggleButton>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </ScrollViewer>
+
+                    <TextBox
+                        x:Name="HistorySearchBox"
+                        Grid.Row="2"
+                        Margin="16,4,16,8"
+                        x:Uid="HistorySearchBox"
+                        Text="{x:Bind ViewModel.HistorySearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock
+                        Grid.Row="3"
+                        Margin="16"
+                        Text="{x:Bind ViewModel.HistoryEmptyText, Mode=OneWay}"
+                        TextWrapping="Wrap"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        Visibility="{x:Bind ViewModel.HasHistoryEmptyText, Mode=OneWay}" />
+
+                    <ScrollViewer
+                        Grid.Row="3"
+                        HorizontalScrollMode="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+                        <ItemsRepeater
+                            Margin="10,0,16,12"
+                            ItemsSource="{x:Bind ViewModel.HistoryRows}"
+                            ItemTemplate="{StaticResource HistoryRowTemplates}" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
 
             <Border Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource CardStyle}">
                 <Grid x:Name="TabContent">
@@ -264,11 +558,6 @@
                             <SelectorBarItem x:Name="FavoriteTracksTab" Text="{x:Bind ViewModel.FavoriteTracksHeader, Mode=OneWay}">
                                 <SelectorBarItem.Icon>
                                     <FontIcon Glyph="&#xE006;" />
-                                </SelectorBarItem.Icon>
-                            </SelectorBarItem>
-                            <SelectorBarItem x:Name="PlayHistoryTab" x:Uid="PlayHistoryTab" Visibility="{x:Bind ViewModel.IsHistoryNotDocked, Mode=OneWay}">
-                                <SelectorBarItem.Icon>
-                                    <FontIcon Glyph="&#xE81C;" />
                                 </SelectorBarItem.Icon>
                             </SelectorBarItem>
                         </SelectorBar>
@@ -688,301 +977,6 @@
                         </ListView>
                     </Grid>
 
-                    <!-- Track history: a panel of its own next to the favorites when the window is wide enough, else this tab (MainWindow.DockHistory). -->
-                    <Grid x:Name="HistoryPanel" Grid.Row="1" Visibility="{x:Bind ViewModel.IsHistoryVisible, Mode=OneWay}">
-                        <Grid.Resources>
-                            <!-- A song on the rail: the time on the left, a dot on the rail, the song, and its buttons. -->
-                            <DataTemplate x:Key="HistorySongTemplate" x:DataType="vm:HistorySongRow">
-                                <!-- Only the heart stays; finding and copying show while the line is hovered or has focus, as the remove button of a favorite does. -->
-                                <Grid
-                                    Padding="0,0,4,0" ColumnSpacing="6"
-                                    Background="Transparent"
-                                    Tag="{x:Bind}"
-                                    PointerEntered="HistorySong_PointerEntered"
-                                    PointerExited="HistorySong_PointerExited"
-                                    PointerCanceled="HistorySong_PointerExited"
-                                    PointerCaptureLost="HistorySong_PointerExited"
-                                    GotFocus="HistorySong_GotFocus"
-                                    LostFocus="HistorySong_LostFocus">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="40" />
-                                        <ColumnDefinition Width="16" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBlock
-                                        Margin="0,7,0,0"
-                                        HorizontalAlignment="Right"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        Text="{x:Bind Time}"
-                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                        Visibility="{x:Bind IsNotNow, Mode=OneWay}" />
-                                    <TextBlock
-                                        Margin="0,7,0,0"
-                                        HorizontalAlignment="Right"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        FontWeight="SemiBold"
-                                        Text="{x:Bind local:UiHelpers.HistoryNow()}"
-                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                                        Visibility="{x:Bind IsNow, Mode=OneWay}" />
-
-                                    <Grid Grid.Column="1">
-                                        <Rectangle Width="2" HorizontalAlignment="Center" Fill="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
-                                        <Ellipse
-                                            Width="10" Height="10"
-                                            Margin="0,10,0,0"
-                                            VerticalAlignment="Top"
-                                            StrokeThickness="2"
-                                            Fill="{x:Bind local:UiHelpers.RailDotFill(IsMarked), Mode=OneWay}"
-                                            Stroke="{x:Bind local:UiHelpers.RailDotStroke(IsMarked), Mode=OneWay}" />
-                                    </Grid>
-
-                                    <StackPanel Grid.Column="2" Padding="0,5" Spacing="1" Opacity="{x:Bind local:UiHelpers.DimmedOpacity(IsDimmed), Mode=OneWay}">
-                                        <TextBlock
-                                            Text="{x:Bind Song}"
-                                            FontWeight="SemiBold"
-                                            TextTrimming="CharacterEllipsis"
-                                            ToolTipService.ToolTip="{x:Bind Entry.Title}"
-                                            IsTextSelectionEnabled="True" />
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <Grid Width="14" Height="14" VerticalAlignment="Center" Visibility="{x:Bind ShowStation}">
-                                                <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
-                                                <Image
-                                                    Source="{x:Bind Logo.Source, Mode=OneWay}"
-                                                    Stretch="UniformToFill"
-                                                    Visibility="{x:Bind Logo.HasLogo, Mode=OneWay}"
-                                                    Tag="{x:Bind Logo}"
-                                                    ImageOpened="HistoryLogo_ImageOpened"
-                                                    ImageFailed="HistoryLogo_ImageFailed" />
-                                            </Grid>
-                                            <TextBlock
-                                                Text="{x:Bind Details}"
-                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
-                                    </StackPanel>
-
-                                    <Button
-                                        Grid.Column="3"
-                                        Style="{StaticResource IconButtonStyle}"
-                                        VerticalAlignment="Center"
-                                        ToolTipService.ToolTip="{x:Bind local:UiHelpers.SaveTrackToolTip(Entry.IsSaved), Mode=OneWay}"
-                                        Tag="{x:Bind Entry}"
-                                        Click="ToggleHistoryTrackSaved_Click">
-                                        <FontIcon
-                                            FontSize="14"
-                                            Glyph="{x:Bind local:UiHelpers.HeartGlyph(Entry.IsSaved), Mode=OneWay}"
-                                            Foreground="{x:Bind local:UiHelpers.HeartBrush(Entry.IsSaved), Mode=OneWay}" />
-                                    </Button>
-                                    <Button
-                                        Grid.Column="4"
-                                        Style="{StaticResource IconButtonStyle}"
-                                        VerticalAlignment="Center"
-                                        Visibility="{x:Bind ShowActions, Mode=OneWay}"
-                                        x:Uid="FindSongButton">
-                                        <FontIcon Glyph="&#xE8A7;" FontSize="14" />
-                                        <Button.Flyout>
-                                            <MenuFlyout>
-                                                <MenuFlyoutItem x:Uid="FindOnSpotifyItem" Tag="{x:Bind Entry.Title}" Click="OpenTrackInSpotify_Click" />
-                                                <MenuFlyoutItem x:Uid="FindOnYouTubeItem" Tag="{x:Bind Entry.Title}" Click="OpenTrackOnYouTube_Click" />
-                                            </MenuFlyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                    <Button
-                                        Grid.Column="5"
-                                        Style="{StaticResource IconButtonStyle}"
-                                        VerticalAlignment="Center"
-                                        Visibility="{x:Bind ShowActions, Mode=OneWay}"
-                                        x:Uid="CopyTitleButton"
-                                        Tag="{x:Bind Entry}"
-                                        Click="CopyHistoryTrack_Click">
-                                        <FontIcon Glyph="&#xE8C8;" FontSize="14" />
-                                    </Button>
-                                </Grid>
-                            </DataTemplate>
-
-                            <!-- The heading of a day, or of an hour. -->
-                            <DataTemplate x:Key="HistoryHeadingTemplate" x:DataType="vm:HistoryHeadingRow">
-                                <Grid Margin="4,12,4,6" ColumnSpacing="8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock
-                                        Text="{x:Bind Text, Mode=OneWay}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <Rectangle Grid.Column="1" Height="1" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
-                                </Grid>
-                            </DataTemplate>
-
-                            <!-- A zap, on the rail between two panels. -->
-                            <DataTemplate x:Key="HistoryZapTemplate" x:DataType="vm:HistoryZapRow">
-                                <Grid Margin="1,0" ColumnSpacing="6">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="40" />
-                                        <ColumnDefinition Width="16" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Rectangle Grid.Column="1" Width="2" HorizontalAlignment="Center" Opacity="0.5" Fill="{ThemeResource ControlStrongStrokeColorDisabledBrush}" />
-                                    <Border
-                                        Grid.Column="2"
-                                        Margin="0,4"
-                                        Padding="8,2"
-                                        HorizontalAlignment="Left"
-                                        CornerRadius="10"
-                                        Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                                        <!-- A grid rather than a horizontal stack, which would give the text all the width it wants and never trim it. -->
-                                        <Grid ColumnSpacing="6">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <FontIcon Glyph="&#xE8AB;" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                                            <TextBlock
-                                                Grid.Column="1"
-                                                Text="{x:Bind Text}"
-                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                                TextWrapping="NoWrap"
-                                                TextTrimming="CharacterEllipsis"
-                                                ToolTipService.ToolTip="{x:Bind Text}" />
-                                        </Grid>
-                                    </Border>
-                                </Grid>
-                            </DataTemplate>
-
-                            <!-- A panel of songs heard on one station: the station and the time range top right, the songs on the rail. -->
-                            <DataTemplate x:Key="HistoryStretchTemplate" x:DataType="vm:HistoryStretchRow">
-                                <Grid
-                                    Margin="0,2"
-                                    BorderThickness="1"
-                                    CornerRadius="8"
-                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                    BorderBrush="{x:Bind local:UiHelpers.StretchBorder(IsNow), Mode=OneWay}">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <StackPanel
-                                        Margin="0,8,12,0"
-                                        HorizontalAlignment="Right"
-                                        Orientation="Horizontal"
-                                        Spacing="7">
-                                        <Grid Width="20" Height="20" VerticalAlignment="Center">
-                                            <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
-                                            <TextBlock
-                                                Text="{x:Bind Logo.Initials, Mode=OneWay}"
-                                                FontSize="8" FontWeight="SemiBold"
-                                                Foreground="White"
-                                                HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
-                                            <Image
-                                                Source="{x:Bind Logo.Source, Mode=OneWay}"
-                                                Stretch="UniformToFill"
-                                                Visibility="{x:Bind Logo.HasLogo, Mode=OneWay}"
-                                                Tag="{x:Bind Logo}"
-                                                ImageOpened="HistoryLogo_ImageOpened"
-                                                ImageFailed="HistoryLogo_ImageFailed" />
-                                        </Grid>
-                                        <TextBlock Text="{x:Bind StationName}" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                        <TextBlock
-                                            Text="{x:Bind TimeRange, Mode=OneWay}"
-                                            Style="{StaticResource CaptionTextBlockStyle}"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            VerticalAlignment="Center" />
-                                    </StackPanel>
-                                    <ItemsRepeater
-                                        Grid.Row="1"
-                                        Margin="0,2,0,6"
-                                        ItemsSource="{x:Bind Songs}"
-                                        ItemTemplate="{StaticResource HistorySongTemplate}" />
-                                </Grid>
-                            </DataTemplate>
-
-                            <local:HistoryRowTemplateSelector
-                                x:Key="HistoryRowTemplates"
-                                Heading="{StaticResource HistoryHeadingTemplate}"
-                                Zap="{StaticResource HistoryZapTemplate}"
-                                Stretch="{StaticResource HistoryStretchTemplate}"
-                                Song="{StaticResource HistorySongTemplate}" />
-                        </Grid.Resources>
-
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <!-- The heading of the panel next to the favorites; as a tab the tab names it. -->
-                        <TextBlock
-                            x:Uid="PlayHistoryTab"
-                            Padding="16,14,16,0"
-                            Style="{StaticResource SubtitleTextBlockStyle}"
-                            Visibility="{x:Bind ViewModel.IsHistoryDocked, Mode=OneWay}" />
-
-                        <!-- Heard and All. -->
-                        <ScrollViewer
-                            Grid.Row="1"
-                            Padding="16,10,16,6"
-                            HorizontalScrollMode="Enabled"
-                            HorizontalScrollBarVisibility="Hidden"
-                            VerticalScrollMode="Disabled"
-                            VerticalScrollBarVisibility="Disabled">
-                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.HistoryViews}">
-                                <ItemsRepeater.Layout>
-                                    <StackLayout Orientation="Horizontal" Spacing="6" />
-                                </ItemsRepeater.Layout>
-                                <ItemsRepeater.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:HistoryViewOption">
-                                        <ToggleButton
-                                            MinHeight="30"
-                                            Padding="10,3"
-                                            CornerRadius="15"
-                                            IsChecked="{x:Bind IsSelected, Mode=OneWay}"
-                                            AutomationProperties.Name="{x:Bind Label}"
-                                            Tag="{x:Bind}"
-                                            Checked="HistoryView_Checked"
-                                            Unchecked="HistoryView_Unchecked">
-                                            <TextBlock Text="{x:Bind Label}" VerticalAlignment="Center" />
-                                        </ToggleButton>
-                                    </DataTemplate>
-                                </ItemsRepeater.ItemTemplate>
-                            </ItemsRepeater>
-                        </ScrollViewer>
-
-                        <TextBox
-                            x:Name="HistorySearchBox"
-                            Grid.Row="2"
-                            Margin="16,4,16,8"
-                            x:Uid="HistorySearchBox"
-                            Text="{x:Bind ViewModel.HistorySearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                        <TextBlock
-                            Grid.Row="3"
-                            Margin="16"
-                            Text="{x:Bind ViewModel.HistoryEmptyText, Mode=OneWay}"
-                            TextWrapping="Wrap"
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Visibility="{x:Bind ViewModel.HasHistoryEmptyText, Mode=OneWay}" />
-
-                        <ScrollViewer
-                            Grid.Row="3"
-                            HorizontalScrollMode="Disabled"
-                            VerticalScrollBarVisibility="Auto">
-                            <ItemsRepeater
-                                Margin="10,0,16,12"
-                                ItemsSource="{x:Bind ViewModel.HistoryRows}"
-                                ItemTemplate="{StaticResource HistoryRowTemplates}" />
-                        </ScrollViewer>
-                    </Grid>
-
                     <!-- Settings -->
                     <ScrollViewer
                         Grid.Row="1"
@@ -1141,14 +1135,18 @@
             </Border>
         </Grid>
 
-        <!-- Compact view: the favorites, to click and listen, and nothing else. -->
-        <Grid x:Name="CompactView" Grid.Row="3" Padding="8,0,8,8" RowSpacing="8" Visibility="{x:Bind ViewModel.IsCompact, Mode=OneWay}">
+        <!-- Compact view: the favorites, to click and listen, and the track history next to them. -->
+        <Grid x:Name="CompactView" Grid.Row="3" Padding="8,0,8,8" RowSpacing="8" ColumnSpacing="8" Visibility="{x:Bind ViewModel.IsCompact, Mode=OneWay}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
 
-            <Border x:Name="CompactNowPlaying" Style="{StaticResource CardStyle}" Padding="10,8">
+            <Border x:Name="CompactNowPlaying" Grid.ColumnSpan="2" Style="{StaticResource CardStyle}" Padding="10,8">
                 <Grid ColumnSpacing="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -1270,6 +1268,8 @@
                     </Grid>
                 </Grid>
             </Border>
+
+            <Border x:Name="CompactHistoryDock" Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}" />
 
             <Border x:Name="CompactFavoritesCard" Grid.Row="1" Style="{StaticResource CardStyle}">
                 <Grid>

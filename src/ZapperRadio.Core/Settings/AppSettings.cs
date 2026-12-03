@@ -92,6 +92,9 @@ public sealed class AppSettings
     /// </summary>
     public bool WidenedForHistory { get; set; }
 
+    /// <summary>The same for the compact window, which got the track history next to its favorites in 1.36.</summary>
+    public bool WidenedCompactForHistory { get; set; }
+
     /// <summary>What <see cref="ZappOnAdBreaks"/> was called before; only read, so older settings files keep the choice.</summary>
     [JsonPropertyName("SkipAdBreaks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

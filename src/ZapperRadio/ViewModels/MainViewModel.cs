@@ -315,8 +315,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(IsShowingStations))]
     [NotifyPropertyChangedFor(nameof(IsShowingZapper))]
     [NotifyPropertyChangedFor(nameof(IsShowingFavoriteTracks))]
-    [NotifyPropertyChangedFor(nameof(IsShowingPlayHistory))]
-    [NotifyPropertyChangedFor(nameof(IsHistoryVisible))]
     [NotifyPropertyChangedFor(nameof(IsShowingSettings))]
     public partial MainTab SelectedTab { get; set; }
 
@@ -334,15 +332,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             RefreshCacheSummary();
         }
-        else if (value == MainTab.PlayHistory)
-        {
-            OnPlayHistoryShown();
-        }
     }
 
     public bool IsShowingFavoriteTracks => SelectedTab == MainTab.FavoriteTracks;
-
-    public bool IsShowingPlayHistory => SelectedTab == MainTab.PlayHistory;
 
     public bool IsShowingSettings => SelectedTab == MainTab.Settings;
 
@@ -1865,7 +1857,6 @@ public enum MainTab
     Stations,
     Zapper,
     FavoriteTracks,
-    PlayHistory,
     Settings,
 }
 

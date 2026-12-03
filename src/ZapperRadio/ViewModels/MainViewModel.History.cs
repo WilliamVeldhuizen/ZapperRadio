@@ -9,9 +9,9 @@ using ZapperRadio.Playback;
 namespace ZapperRadio.ViewModels;
 
 /// <summary>
-/// The track history tab: what you heard, as panels per station on one rail with the zaps between them, or what
+/// The track history panel next to the favorites: what you heard, as panels per station on one rail with the zaps between them, or what
 /// every favorite played, per hour, with the songs you heard standing out. Two buttons above it choose between
-/// Heard and All; it opens on Heard.
+/// Heard and All; it starts on Heard.
 /// </summary>
 public sealed partial class MainViewModel
 {
@@ -28,31 +28,27 @@ public sealed partial class MainViewModel
 
     public bool HasHistoryEmptyText => HistoryEmptyText.Length > 0;
 
-    /// <summary>Whether the track history is a panel of its own next to the favorites, which it is when the window is wide enough.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsHistoryNotDocked))]
-    [NotifyPropertyChangedFor(nameof(IsHistoryVisible))]
-    public partial bool IsHistoryDocked { get; set; }
-
-    public bool IsHistoryNotDocked => !IsHistoryDocked;
-
-    /// <summary>Whether the track history is on screen: always as a panel, or while its tab is chosen.</summary>
-    public bool IsHistoryVisible => IsHistoryDocked || SelectedTab == MainTab.PlayHistory;
-
-    partial void OnIsHistoryDockedChanged(bool value) => RefreshHistoryRows();
-
     /// <summary>
-    /// Whether the window should be widened once to make room for the track history next to the favorites, which a
-    /// window left at the narrower size of before this panel has not. Asked once; after that the size is the user's.
+    /// Whether the full or the compact window should be widened once to make room for the track history next to the
+    /// favorites, which a window left at the narrower size of before this panel has not. Asked once per view; after
+    /// that the size is the user's.
     /// </summary>
-    public bool TakeWidenForHistory()
+    public bool TakeWidenForHistory(bool compact)
     {
-        if (_settings.WidenedForHistory)
+        if (compact ? _settings.WidenedCompactForHistory : _settings.WidenedForHistory)
         {
             return false;
         }
 
-        _settings.WidenedForHistory = true;
+        if (compact)
+        {
+            _settings.WidenedCompactForHistory = true;
+        }
+        else
+        {
+            _settings.WidenedForHistory = true;
+        }
+
         SaveSettings();
         return true;
     }
@@ -182,26 +178,10 @@ public sealed partial class MainViewModel
         RefreshHistoryRows();
     }
 
-    /// <summary>The tab opens on what you heard, whatever it showed last time.</summary>
-    private void OnPlayHistoryShown()
-    {
-        if (HistoryViews.FirstOrDefault(o => o.Key == HistoryViewOption.HeardKey) is { } heard)
-        {
-            SelectHistoryView(heard);
-        }
-
-        RefreshHistoryRows();
-    }
-
     /// <summary>Brings the shown lines up to date with the chosen button, the search and what was played and heard.</summary>
     private void RefreshHistoryRows()
     {
         _shownCurrent = _listening.Current;
-        if (!IsHistoryVisible)
-        {
-            return;
-        }
-
         var filter = new PlayedTrackFilter(HistorySearchText);
         var zone = TimeZoneInfo.Local;
         var rows = new List<HistoryRow>();
