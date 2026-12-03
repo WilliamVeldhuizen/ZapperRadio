@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Các bài hát bạn nghe ít nhất 15 giây sẽ hiện ở đây và được giữ trong một tuần.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Không có gì từ {0} trong 12 giờ qua.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Đã chuyển sang {0} · quảng cáo trên {1}</value>
   </data>

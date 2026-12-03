@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Skladby, které posloucháte alespoň 15 sekund, se zobrazí tady a zůstanou týden.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Nic ze stanice {0} za posledních 12 hodin.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Přepnuto na {0} · reklama na {1}</value>
   </data>

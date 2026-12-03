@@ -10,12 +10,12 @@ namespace ZapperRadio.ViewModels;
 
 /// <summary>
 /// The track history tab: what you heard, as panels per station on one rail with the zaps between them, or what
-/// every favorite played, per hour, with the songs you heard standing out. A row of buttons above it chooses
-/// between Heard, All and each favorite; it opens on Heard.
+/// every favorite played, per hour, with the songs you heard standing out. Two buttons above it choose between
+/// Heard and All; it opens on Heard.
 /// </summary>
 public sealed partial class MainViewModel
 {
-    /// <summary>The buttons above the track history: Heard, All, then a button per favorite.</summary>
+    /// <summary>The buttons above the track history: Heard and All.</summary>
     public ObservableCollection<HistoryViewOption> HistoryViews { get; } = [];
 
     /// <summary>The lines of the track history as shown: headings, panels, zaps and songs.</summary>
@@ -151,26 +151,13 @@ public sealed partial class MainViewModel
         SaveHistoryLater();
     }
 
-    /// <summary>Puts Heard, All and a button per favorite above the track history, keeping the choice when it still exists.</summary>
+    /// <summary>Puts Heard and All above the track history, the first time, and brings the list up to date with the favorites.</summary>
     private void RefreshHistoryViews()
     {
-        var options = new List<HistoryViewOption>
+        if (HistoryViews.Count == 0)
         {
-            new(HistoryViewOption.HeardKey, Localizer.Get("HistoryHeard"), null),
-            new(HistoryViewOption.AllKey, Localizer.Get("HistoryAll"), null),
-        };
-        options.AddRange(Favorites.Select(f => new HistoryViewOption(f.Station.Url, f.Station.Name, f.Logo)));
-
-        if (options.All(o => o.Key != _historyView))
-        {
-            _historyView = HistoryViewOption.HeardKey;
-        }
-
-        HistoryViews.Clear();
-        foreach (var option in options)
-        {
-            option.IsSelected = option.Key == _historyView;
-            HistoryViews.Add(option);
+            HistoryViews.Add(new HistoryViewOption(HistoryViewOption.HeardKey, Localizer.Get("HistoryHeard")) { IsSelected = _historyView == HistoryViewOption.HeardKey });
+            HistoryViews.Add(new HistoryViewOption(HistoryViewOption.AllKey, Localizer.Get("HistoryAll")) { IsSelected = _historyView == HistoryViewOption.AllKey });
         }
 
         RefreshHistoryRows();
@@ -236,7 +223,6 @@ public sealed partial class MainViewModel
         }
         else
         {
-            var station = _historyView == HistoryViewOption.AllKey ? null : _historyView;
             var entries = new Dictionary<PlayedTrack, PlayedTrackViewModel>();
             foreach (var entry in PlayHistory)
             {
@@ -245,14 +231,14 @@ public sealed partial class MainViewModel
 
             var songs = PlayHistory
                 .Select(e => e.Track)
-                .Where(t => (station is null || t.StationUrl == station) && filter.Matches(t))
+                .Where(filter.Matches)
                 .ToList();
             foreach (var item in ListeningTimeline.ByHour(songs, zone))
             {
                 rows.Add(item switch
                 {
                     TimelineHour hour => new HistoryHeadingRow($"hour:{hour.Start.UtcTicks}", HourText(hour.Start)),
-                    TimelineSong song => PlayedRow(song.Song, entries.GetValueOrDefault(song.Song), showStation: station is null),
+                    TimelineSong song => PlayedRow(song.Song, entries.GetValueOrDefault(song.Song)),
                     _ => throw new InvalidOperationException(),
                 });
             }
@@ -262,8 +248,7 @@ public sealed partial class MainViewModel
         HistoryEmptyText = rows.Count > 0 ? ""
             : !filter.IsEmpty ? Localizer.Get("HistoryEmptySearch")
             : _historyView == HistoryViewOption.HeardKey ? Localizer.Get("HistoryEmptyHeard")
-            : _historyView == HistoryViewOption.AllKey ? Localizer.Get("HistoryEmptyAll")
-            : Localizer.Format("HistoryEmptyStation", HistoryViews.FirstOrDefault(o => o.Key == _historyView)?.Label ?? "");
+            : Localizer.Get("HistoryEmptyAll");
     }
 
     private HistoryStretchRow StretchRow(TimelineStretch stretch)
@@ -286,10 +271,10 @@ public sealed partial class MainViewModel
         return row;
     }
 
-    private HistorySongRow PlayedRow(PlayedTrack track, PlayedTrackViewModel? entry, bool showStation)
+    private HistorySongRow PlayedRow(PlayedTrack track, PlayedTrackViewModel? entry)
     {
         entry ??= new PlayedTrackViewModel(track);
-        return new HistorySongRow($"played:{track.StationUrl}:{track.PlayedAt.UtcTicks}", entry, Clock(track.PlayedAt), showStation, LogoOf(track.StationUrl, track.StationName), inPlayedList: true)
+        return new HistorySongRow($"played:{track.StationUrl}:{track.PlayedAt.UtcTicks}", entry, Clock(track.PlayedAt), showStation: true, LogoOf(track.StationUrl, track.StationName), inPlayedList: true)
         {
             IsHeard = _listening.WasHeard(track),
             IsNow = _listening.Current is { } current && current.StationUrl == track.StationUrl

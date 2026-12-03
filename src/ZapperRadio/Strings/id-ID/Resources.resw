@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Lagu yang kamu dengarkan setidaknya 15 detik muncul di sini dan disimpan selama seminggu.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Tidak ada dari {0} dalam 12 jam terakhir.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Pindah ke {0} · iklan di {1}</value>
   </data>

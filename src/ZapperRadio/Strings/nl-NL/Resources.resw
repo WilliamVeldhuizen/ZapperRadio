@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Nummers waar je minstens 15 seconden naar luistert, komen hier te staan en blijven een week bewaard.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Niets van {0} in de afgelopen 12 uur.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Gezapt naar {0} · reclame op {1}</value>
   </data>

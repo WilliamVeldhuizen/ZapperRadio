@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>เพลงที่คุณฟังอย่างน้อย 15 วินาทีจะแสดงที่นี่และเก็บไว้หนึ่งสัปดาห์</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>ไม่มีอะไรจาก {0} ใน 12 ชั่วโมงที่ผ่านมา</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>สลับไป {0} · โฆษณาบน {1}</value>
   </data>

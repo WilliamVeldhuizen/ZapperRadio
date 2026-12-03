@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>15 秒以上聴いた曲がここに表示され、1 週間保存されます。</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>過去 12 時間に {0} で流れた曲はありません。</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>{0} に切り替え · {1} で CM</value>
   </data>

@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Les morceaux que vous écoutez au moins 15 secondes apparaissent ici et y restent une semaine.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Rien de {0} ces 12 dernières heures.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Zappé vers {0} · pub sur {1}</value>
   </data>

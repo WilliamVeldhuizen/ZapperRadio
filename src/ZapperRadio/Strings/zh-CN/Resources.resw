@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>你收听至少 15 秒的歌曲会显示在这里，并保留一周。</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>过去 12 小时内 {0} 没有播放任何歌曲。</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>已切换到 {0} · {1} 正在播广告</value>
   </data>

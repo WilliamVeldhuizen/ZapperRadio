@@ -893,7 +893,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             TrimHistoryToModel();
             SaveHistoryLater();
             // What was heard only changes once a song has been heard long enough, which the listening log reports.
-            if (_historyView == HistoryViewOption.AllKey || _historyView == track.StationUrl)
+            if (_historyView == HistoryViewOption.AllKey)
             {
                 RefreshHistoryRows();
             }

@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Melodiile pe care le asculți cel puțin 15 secunde apar aici și rămân o săptămână.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Nimic de la {0} în ultimele 12 ore.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Comutat la {0} · reclame pe {1}</value>
   </data>

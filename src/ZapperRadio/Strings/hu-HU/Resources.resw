@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Azok a dalok, amelyeket legalább 15 másodpercig hallgatsz, itt jelennek meg, és egy hétig megmaradnak.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Semmi a(z) {0} adótól az elmúlt 12 órában.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Átkapcsolva: {0} · reklám itt: {1}</value>
   </data>

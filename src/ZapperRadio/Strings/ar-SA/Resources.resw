@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>تظهر هنا الأغاني التي تستمع إليها لمدة 15 ثانية على الأقل، وتبقى لمدة أسبوع.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>لا شيء من {0} خلال آخر 12 ساعة.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>تم التبديل إلى {0} · إعلانات على {1}</value>
   </data>

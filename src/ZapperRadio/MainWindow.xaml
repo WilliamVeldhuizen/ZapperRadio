@@ -927,7 +927,7 @@
                             Style="{StaticResource SubtitleTextBlockStyle}"
                             Visibility="{x:Bind ViewModel.IsHistoryDocked, Mode=OneWay}" />
 
-                        <!-- Heard, All, and a button per favorite. -->
+                        <!-- Heard and All. -->
                         <ScrollViewer
                             Grid.Row="1"
                             Padding="16,10,16,6"
@@ -950,25 +950,7 @@
                                             Tag="{x:Bind}"
                                             Checked="HistoryView_Checked"
                                             Unchecked="HistoryView_Unchecked">
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <Grid Width="18" Height="18" Margin="-4,0,0,0" VerticalAlignment="Center" Visibility="{x:Bind HasLogo}">
-                                                    <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
-                                                    <TextBlock
-                                                        Text="{x:Bind Logo.Initials, Mode=OneWay}"
-                                                        FontSize="7" FontWeight="SemiBold"
-                                                        Foreground="White"
-                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                        Visibility="{x:Bind Logo.ShowFallback, Mode=OneWay}" />
-                                                    <Image
-                                                        Source="{x:Bind Logo.Source, Mode=OneWay}"
-                                                        Stretch="UniformToFill"
-                                                        Visibility="{x:Bind Logo.HasLogo, Mode=OneWay}"
-                                                        Tag="{x:Bind Logo}"
-                                                        ImageOpened="HistoryLogo_ImageOpened"
-                                                        ImageFailed="HistoryLogo_ImageFailed" />
-                                                </Grid>
-                                                <TextBlock Text="{x:Bind Label}" VerticalAlignment="Center" />
-                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind Label}" VerticalAlignment="Center" />
                                         </ToggleButton>
                                     </DataTemplate>
                                 </ItemsRepeater.ItemTemplate>

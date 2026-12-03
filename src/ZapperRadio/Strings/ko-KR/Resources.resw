@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>15초 이상 들은 곡이 여기에 표시되며 일주일 동안 보관됩니다.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>지난 12시간 동안 {0}에서 재생된 곡이 없습니다.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>{0}(으)로 전환 · {1} 광고</value>
   </data>

@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Kappaleet, joita kuuntelet vähintään 15 sekuntia, näkyvät tässä ja säilyvät viikon.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Ei mitään kanavalta {0} viimeisen 12 tunnin aikana.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Vaihdettu: {0} · mainoksia: {1}</value>
   </data>

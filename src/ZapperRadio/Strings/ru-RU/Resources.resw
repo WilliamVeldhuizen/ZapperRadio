@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Песни, которые вы слушаете не меньше 15 секунд, появляются здесь и хранятся неделю.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Ничего от {0} за последние 12 часов.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Переключено на {0} · реклама на {1}</value>
   </data>

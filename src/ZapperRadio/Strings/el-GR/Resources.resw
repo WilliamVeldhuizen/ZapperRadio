@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Τα τραγούδια που ακούς για τουλάχιστον 15 δευτερόλεπτα εμφανίζονται εδώ και μένουν για μια εβδομάδα.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Τίποτα από {0} τις τελευταίες 12 ώρες.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Αλλαγή σε {0} · διαφημίσεις στο {1}</value>
   </data>

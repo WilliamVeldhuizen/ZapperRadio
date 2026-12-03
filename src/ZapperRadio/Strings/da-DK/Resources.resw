@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Numre, du lytter til i mindst 15 sekunder, vises her og gemmes i en uge.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Intet fra {0} de seneste 12 timer.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Zappet til {0} · reklamer på {1}</value>
   </data>

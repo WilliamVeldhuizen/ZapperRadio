@@ -525,8 +525,9 @@ favorite or not, one row per favorite, because both are about where a zap may la
 ## What you heard, in the track history (1.34.0)
 
 The track history listed every song of every favorite, which with ten favorites streaming is mostly songs nobody
-heard. It now opens on what came out of the speakers, and the list of everything is one button away (All), next
-to a button per favorite.
+heard. It now opens on what came out of the speakers, and the list of everything is one button away (All).
+A button per favorite was tried as well and dropped in 1.35.1: the search finds a station by its name, and the
+row of buttons was more than the panel could show.
 
 `Core/Playback/ListeningLog` is told what is heard whenever the window updates the song playing
 (`MainViewModel.UpdateNowPlaying`, from `RadioEngine.HeardOf`), so a station played from the time-shift buffer

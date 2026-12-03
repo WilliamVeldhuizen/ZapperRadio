@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>Låtar du lyssnar på i minst 15 sekunder visas här och sparas i en vecka.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Inget från {0} de senaste 12 timmarna.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>Zappade till {0} · reklam på {1}</value>
   </data>

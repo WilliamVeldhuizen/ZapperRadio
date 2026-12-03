@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>En az 15 saniye dinlediğin şarkılar burada görünür ve bir hafta kalır.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>Son 12 saatte {0} kanalından hiçbir şey yok.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>{0} kanalına geçildi · {1} kanalında reklam</value>
   </data>

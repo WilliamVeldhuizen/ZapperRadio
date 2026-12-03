@@ -576,9 +576,6 @@
   <data name="HistoryEmptyHeard" xml:space="preserve">
     <value>שירים שהאזנת להם לפחות 15 שניות מופיעים כאן ונשמרים לשבוע.</value>
   </data>
-  <data name="HistoryEmptyStation" xml:space="preserve">
-    <value>שום דבר מ-{0} ב-12 השעות האחרונות.</value>
-  </data>
   <data name="ZapAdBreak" xml:space="preserve">
     <value>עבר אל {0} · פרסומות ב-{1}</value>
   </data>

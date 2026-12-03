@@ -130,20 +130,16 @@ public sealed partial class HistorySongRow(string key, PlayedTrackViewModel entr
         Core.Streaming.TrackDurations.SplitTitle(title) is { } parts ? (parts.Title, parts.Artist) : (title, "");
 }
 
-/// <summary>A button of the row above the track history: Heard, All, or one of the favorites.</summary>
-public sealed partial class HistoryViewOption(string key, string label, StationLogoViewModel? logo) : ObservableObject
+/// <summary>A button above the track history: Heard or All.</summary>
+public sealed partial class HistoryViewOption(string key, string label) : ObservableObject
 {
     public const string HeardKey = "heard";
     public const string AllKey = "all";
 
-    /// <summary><see cref="HeardKey"/>, <see cref="AllKey"/>, or the stream URL of a favorite.</summary>
+    /// <summary><see cref="HeardKey"/> or <see cref="AllKey"/>.</summary>
     public string Key { get; } = key;
 
     public string Label { get; } = label;
-
-    public StationLogoViewModel? Logo { get; } = logo;
-
-    public bool HasLogo => Logo is not null;
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
