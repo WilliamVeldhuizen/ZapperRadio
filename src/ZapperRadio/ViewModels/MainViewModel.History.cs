@@ -28,6 +28,35 @@ public sealed partial class MainViewModel
 
     public bool HasHistoryEmptyText => HistoryEmptyText.Length > 0;
 
+    /// <summary>Whether the track history is a panel of its own next to the favorites, which it is when the window is wide enough.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsHistoryNotDocked))]
+    [NotifyPropertyChangedFor(nameof(IsHistoryVisible))]
+    public partial bool IsHistoryDocked { get; set; }
+
+    public bool IsHistoryNotDocked => !IsHistoryDocked;
+
+    /// <summary>Whether the track history is on screen: always as a panel, or while its tab is chosen.</summary>
+    public bool IsHistoryVisible => IsHistoryDocked || SelectedTab == MainTab.PlayHistory;
+
+    partial void OnIsHistoryDockedChanged(bool value) => RefreshHistoryRows();
+
+    /// <summary>
+    /// Whether the window should be widened once to make room for the track history next to the favorites, which a
+    /// window left at the narrower size of before this panel has not. Asked once; after that the size is the user's.
+    /// </summary>
+    public bool TakeWidenForHistory()
+    {
+        if (_settings.WidenedForHistory)
+        {
+            return false;
+        }
+
+        _settings.WidenedForHistory = true;
+        SaveSettings();
+        return true;
+    }
+
     /// <summary>The key of the chosen button (<see cref="HistoryViewOption.Key"/>).</summary>
     private string _historyView = HistoryViewOption.HeardKey;
 
@@ -181,7 +210,7 @@ public sealed partial class MainViewModel
     private void RefreshHistoryRows()
     {
         _shownCurrent = _listening.Current;
-        if (!IsShowingPlayHistory)
+        if (!IsHistoryVisible)
         {
             return;
         }

@@ -97,9 +97,11 @@
             </InfoBar>
         </StackPanel>
 
-        <Grid Grid.Row="3" Padding="12" ColumnSpacing="12" Visibility="{x:Bind ViewModel.IsFullView, Mode=OneWay}">
+        <!-- The track history only gets its column when the window is wide enough for it (MainWindow.DockHistory). -->
+        <Grid x:Name="FullView" Grid.Row="3" Padding="12" Visibility="{x:Bind ViewModel.IsFullView, Mode=OneWay}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="360" />
+                <ColumnDefinition x:Name="HistoryColumn" Width="0" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -231,8 +233,10 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
-                <Grid>
+            <Border x:Name="HistoryDock" Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource CardStyle}" Visibility="Collapsed" />
+
+            <Border Grid.Column="2" Margin="12,0,0,0" Style="{StaticResource CardStyle}">
+                <Grid x:Name="TabContent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
@@ -262,7 +266,7 @@
                                     <FontIcon Glyph="&#xE006;" />
                                 </SelectorBarItem.Icon>
                             </SelectorBarItem>
-                            <SelectorBarItem x:Name="PlayHistoryTab" x:Uid="PlayHistoryTab">
+                            <SelectorBarItem x:Name="PlayHistoryTab" x:Uid="PlayHistoryTab" Visibility="{x:Bind ViewModel.IsHistoryNotDocked, Mode=OneWay}">
                                 <SelectorBarItem.Icon>
                                     <FontIcon Glyph="&#xE81C;" />
                                 </SelectorBarItem.Icon>
@@ -684,12 +688,22 @@
                         </ListView>
                     </Grid>
 
-                    <!-- Track history -->
-                    <Grid Grid.Row="1" Visibility="{x:Bind ViewModel.IsShowingPlayHistory, Mode=OneWay}">
+                    <!-- Track history: a panel of its own next to the favorites when the window is wide enough, else this tab (MainWindow.DockHistory). -->
+                    <Grid x:Name="HistoryPanel" Grid.Row="1" Visibility="{x:Bind ViewModel.IsHistoryVisible, Mode=OneWay}">
                         <Grid.Resources>
                             <!-- A song on the rail: the time on the left, a dot on the rail, the song, and its buttons. -->
                             <DataTemplate x:Key="HistorySongTemplate" x:DataType="vm:HistorySongRow">
-                                <Grid Padding="0,0,4,0" ColumnSpacing="6">
+                                <!-- Only the heart stays; finding and copying show while the line is hovered or has focus, as the remove button of a favorite does. -->
+                                <Grid
+                                    Padding="0,0,4,0" ColumnSpacing="6"
+                                    Background="Transparent"
+                                    Tag="{x:Bind}"
+                                    PointerEntered="HistorySong_PointerEntered"
+                                    PointerExited="HistorySong_PointerExited"
+                                    PointerCanceled="HistorySong_PointerExited"
+                                    PointerCaptureLost="HistorySong_PointerExited"
+                                    GotFocus="HistorySong_GotFocus"
+                                    LostFocus="HistorySong_LostFocus">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="40" />
                                         <ColumnDefinition Width="16" />
@@ -768,6 +782,7 @@
                                         Grid.Column="4"
                                         Style="{StaticResource IconButtonStyle}"
                                         VerticalAlignment="Center"
+                                        Visibility="{x:Bind ShowActions, Mode=OneWay}"
                                         x:Uid="FindSongButton">
                                         <FontIcon Glyph="&#xE8A7;" FontSize="14" />
                                         <Button.Flyout>
@@ -781,6 +796,7 @@
                                         Grid.Column="5"
                                         Style="{StaticResource IconButtonStyle}"
                                         VerticalAlignment="Center"
+                                        Visibility="{x:Bind ShowActions, Mode=OneWay}"
                                         x:Uid="CopyTitleButton"
                                         Tag="{x:Bind Entry}"
                                         Click="CopyHistoryTrack_Click">
@@ -821,14 +837,22 @@
                                         HorizontalAlignment="Left"
                                         CornerRadius="10"
                                         Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <!-- A grid rather than a horizontal stack, which would give the text all the width it wants and never trim it. -->
+                                        <Grid ColumnSpacing="6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
                                             <FontIcon Glyph="&#xE8AB;" FontSize="11" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                                             <TextBlock
+                                                Grid.Column="1"
                                                 Text="{x:Bind Text}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
                                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                                                TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
+                                                TextWrapping="NoWrap"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTipService.ToolTip="{x:Bind Text}" />
+                                        </Grid>
                                     </Border>
                                 </Grid>
                             </DataTemplate>
@@ -892,11 +916,20 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
+                        <!-- The heading of the panel next to the favorites; as a tab the tab names it. -->
+                        <TextBlock
+                            x:Uid="PlayHistoryTab"
+                            Padding="16,14,16,0"
+                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            Visibility="{x:Bind ViewModel.IsHistoryDocked, Mode=OneWay}" />
+
                         <!-- Heard, All, and a button per favorite. -->
                         <ScrollViewer
+                            Grid.Row="1"
                             Padding="16,10,16,6"
                             HorizontalScrollMode="Enabled"
                             HorizontalScrollBarVisibility="Hidden"
@@ -944,13 +977,13 @@
 
                         <TextBox
                             x:Name="HistorySearchBox"
-                            Grid.Row="1"
+                            Grid.Row="2"
                             Margin="16,4,16,8"
                             x:Uid="HistorySearchBox"
                             Text="{x:Bind ViewModel.HistorySearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                         <TextBlock
-                            Grid.Row="2"
+                            Grid.Row="3"
                             Margin="16"
                             Text="{x:Bind ViewModel.HistoryEmptyText, Mode=OneWay}"
                             TextWrapping="Wrap"
@@ -958,7 +991,7 @@
                             Visibility="{x:Bind ViewModel.HasHistoryEmptyText, Mode=OneWay}" />
 
                         <ScrollViewer
-                            Grid.Row="2"
+                            Grid.Row="3"
                             HorizontalScrollMode="Disabled"
                             VerticalScrollBarVisibility="Auto">
                             <ItemsRepeater

@@ -86,6 +86,12 @@ public sealed class AppSettings
     /// <summary>Where the compact window was last left; it is remembered apart from the full one.</summary>
     public WindowPlacement? CompactWindow { get; set; }
 
+    /// <summary>
+    /// Whether the full window was widened once for the track history panel next to the favorites (1.35), so a
+    /// window left narrower than that is made room in once, and not again when the user makes it narrow.
+    /// </summary>
+    public bool WidenedForHistory { get; set; }
+
     /// <summary>What <see cref="ZappOnAdBreaks"/> was called before; only read, so older settings files keep the choice.</summary>
     [JsonPropertyName("SkipAdBreaks")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

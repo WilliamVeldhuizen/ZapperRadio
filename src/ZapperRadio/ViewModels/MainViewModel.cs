@@ -316,6 +316,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(IsShowingZapper))]
     [NotifyPropertyChangedFor(nameof(IsShowingFavoriteTracks))]
     [NotifyPropertyChangedFor(nameof(IsShowingPlayHistory))]
+    [NotifyPropertyChangedFor(nameof(IsHistoryVisible))]
     [NotifyPropertyChangedFor(nameof(IsShowingSettings))]
     public partial MainTab SelectedTab { get; set; }
 

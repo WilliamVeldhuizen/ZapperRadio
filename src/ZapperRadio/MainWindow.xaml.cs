@@ -46,6 +46,9 @@ public sealed partial class MainWindow : Window
             }
         };
 
+        // The track history moves next to the favorites once there is room for it, and back into a tab when there is not.
+        FullView.SizeChanged += (_, e) => DockHistory(e.NewSize.Width >= HistoryDockWidth);
+
         // The compact window is fitted around its favorites, which are still being loaded when it opens.
         Root.Loaded += (_, _) => FitCompactWindow();
         ViewModel.Favorites.CollectionChanged += (_, _) => FitCompactWindow();
@@ -91,10 +94,19 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>The size each view gets the first time it is used; after that, the size it was left at.</summary>
-    private const int FullWidth = 1100;
+    private const int FullWidth = 1440;
     private const int FullHeight = 720;
     private const int CompactWidth = 340;
     private const int CompactHeight = 520;
+
+    /// <summary>How wide the track history panel next to the favorites is.</summary>
+    private const double HistoryPanelWidth = 380;
+
+    /// <summary>
+    /// How wide the full view has to be for the track history to sit next to the favorites: the favorites, the
+    /// panel, and room for the station search beside them. Below that it is a tab again.
+    /// </summary>
+    private const double HistoryDockWidth = 1240;
 
     /// <summary>The shortest the compact window is ever fitted to, so a fit that goes wrong cannot make it useless.</summary>
     private const int CompactMinHeight = 200;
@@ -210,6 +222,10 @@ public sealed partial class MainWindow : Window
             {
                 presenter?.Maximize();
             }
+            else if (!compact && ViewModel.TakeWidenForHistory())
+            {
+                WidenForHistory();
+            }
         }
         finally
         {
@@ -313,6 +329,74 @@ public sealed partial class MainWindow : Window
         });
     }
 
+    /// <summary>
+    /// Makes room once for the track history next to the favorites, in a full window left at the narrower size it
+    /// had before that panel, as far as the screen allows.
+    /// </summary>
+    private void WidenForHistory()
+    {
+        var wanted = (int)(FullWidth * Scale);
+        if (AppWindow.Size.Width >= wanted)
+        {
+            return;
+        }
+
+        var work = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
+        MoveOnScreen(AppWindow.Position, new SizeInt32(Math.Min(wanted, work.Width), AppWindow.Size.Height));
+    }
+
+    /// <summary>
+    /// Puts the track history in its own panel next to the favorites, or back in its tab. It is one and the same
+    /// panel, moved between the two places, so its list, its search and its choice of Heard or All go along.
+    /// </summary>
+    private void DockHistory(bool docked)
+    {
+        if (docked == ViewModel.IsHistoryDocked)
+        {
+            return;
+        }
+
+        if (docked)
+        {
+            TabContent.Children.Remove(HistoryPanel);
+            Grid.SetRow(HistoryPanel, 0);
+            HistoryDock.Child = HistoryPanel;
+        }
+        else
+        {
+            HistoryDock.Child = null;
+            Grid.SetRow(HistoryPanel, 1);
+            TabContent.Children.Add(HistoryPanel);
+        }
+
+        HistoryColumn.Width = new GridLength(docked ? HistoryPanelWidth : 0);
+        HistoryDock.Visibility = docked ? Visibility.Visible : Visibility.Collapsed;
+        ViewModel.IsHistoryDocked = docked;
+
+        // Its tab is gone while it is a panel.
+        if (docked && PlayHistoryTab.IsSelected)
+        {
+            StationsTab.IsSelected = true;
+        }
+    }
+
+    /// <summary>Whether the keyboard focus is somewhere in the track history.</summary>
+    private bool IsFocusInHistory()
+    {
+        var element = FocusManager.GetFocusedElement(Content.XamlRoot) as DependencyObject;
+        while (element is not null)
+        {
+            if (element == HistoryPanel)
+            {
+                return true;
+            }
+
+            element = VisualTreeHelper.GetParent(element);
+        }
+
+        return false;
+    }
+
     /// <summary>Moves the window, keeping it on the screen it lands on: a remembered spot may be gone with its monitor.</summary>
     private void MoveOnScreen(PointInt32 position, SizeInt32 size)
     {
@@ -334,9 +418,9 @@ public sealed partial class MainWindow : Window
         AddShortcut(VirtualKey.M, () => ViewModel.ToggleMuteCommand.Execute(null));
         AddShortcut(VirtualKey.F, () =>
         {
-            // The track history searches itself; every other tab searches the stations. A box only accepts
-            // focus once its own tab is shown, so the switch is given a turn to happen first.
-            if (ViewModel.SelectedTab == MainTab.PlayHistory)
+            // The track history searches itself, as a tab or as the panel the focus is in; everything else searches
+            // the stations. A box only accepts focus once its own tab is shown, so the switch is given a turn to happen first.
+            if (ViewModel.SelectedTab == MainTab.PlayHistory || (ViewModel.IsHistoryDocked && IsFocusInHistory()))
             {
                 HistorySearchBox.Focus(FocusState.Keyboard);
                 return;
@@ -596,6 +680,48 @@ public sealed partial class MainWindow : Window
         {
             button.IsChecked = true;
         }
+    }
+
+    private void HistorySong_PointerEntered(object sender, PointerRoutedEventArgs e) => SetHistorySongPointerOver(sender, true);
+
+    private void HistorySong_PointerExited(object sender, PointerRoutedEventArgs e) => SetHistorySongPointerOver(sender, false);
+
+    private static void SetHistorySongPointerOver(object sender, bool isPointerOver)
+    {
+        if (((FrameworkElement)sender).Tag is HistorySongRow row)
+        {
+            row.IsPointerOver = isPointerOver;
+        }
+    }
+
+    private void HistorySong_GotFocus(object sender, RoutedEventArgs e)
+    {
+        if (((FrameworkElement)sender).Tag is HistorySongRow row)
+        {
+            row.HasFocus = true;
+        }
+    }
+
+    /// <summary>
+    /// Focus leaving one button of a line for the next one is not the line losing focus, and hiding the buttons
+    /// then would take the focus with them, so it is looked at once the focus has landed.
+    /// </summary>
+    private void HistorySong_LostFocus(object sender, RoutedEventArgs e)
+    {
+        var line = (FrameworkElement)sender;
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (line.Tag is HistorySongRow row)
+            {
+                var element = FocusManager.GetFocusedElement(Content.XamlRoot) as DependencyObject;
+                while (element is not null && element != line)
+                {
+                    element = VisualTreeHelper.GetParent(element);
+                }
+
+                row.HasFocus = element is not null;
+            }
+        });
     }
 
     private void HistoryLogo_ImageOpened(object sender, RoutedEventArgs e) => HistoryLogoOf(sender)?.OnImageOpened();

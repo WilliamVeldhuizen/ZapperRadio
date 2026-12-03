@@ -551,3 +551,11 @@ template per kind of line (`HistoryRowTemplateSelector`). It grows by a song eve
 so it is brought up to date line by line (`Core/Playback/ListSync`) rather than replaced, which would scroll it
 back to the top each time. The tab opens on Heard every time. The button that emptied the history is gone: the
 history empties itself, and the lists are not worth a button that throws away a week by accident.
+
+**A panel of its own (1.35.0).** The history moved out of the tabs into a panel next to the favorites, so it is
+always in view, and narrow enough that the panels and the rail read well. It is one element, `HistoryPanel`, that
+`MainWindow.DockHistory` moves between that panel and its old tab: below 1240 pixels of window there is no room for
+the station search beside it, and it becomes a tab again, with its list, search and choice going along. The full
+window opens 1440 wide for that, and a window left narrower by an earlier version is widened once
+(`AppSettings.WidenedForHistory`); after that its width is the user's. In the narrow panel only the heart stays on a
+song; finding and copying show while the line is hovered or has focus, like the remove button of a favorite.

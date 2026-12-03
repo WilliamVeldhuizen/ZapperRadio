@@ -108,6 +108,17 @@ public sealed partial class HistorySongRow(string key, PlayedTrackViewModel entr
 
     public bool IsDimmed => InPlayedList && !IsHeard;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowActions))]
+    public partial bool IsPointerOver { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowActions))]
+    public partial bool HasFocus { get; set; }
+
+    /// <summary>Whether finding and copying show: the panel is narrow, so only the heart stays put.</summary>
+    public bool ShowActions => IsPointerOver || HasFocus;
+
     public override void Update(HistoryRow newer)
     {
         var song = (HistorySongRow)newer;
